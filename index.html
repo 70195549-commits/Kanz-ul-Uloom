@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanz-ul-Uloom | Treasure of Deen & Dunya Knowledge</title>
+  <title>Kanz-ul-Uloom | Pakistan Boards, BS/MPhil, Global Books & Authentic Hadith</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #030712; color: #f8fafc; scroll-behavior: smooth; }
     .arabic-font { font-family: 'Amiri', serif; }
     .royal-gradient { background: linear-gradient(135deg, #022c22 0%, #064e3b 45%, #0f172a 100%); }
-    .glass-card { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(251, 191, 36, 0.22); backdrop-filter: blur(12px); transition: all 0.25s ease; }
+    .glass-card { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(251, 191, 36, 0.22); backdrop-filter: blur(12px); transition: all 0.25s ease; }
     .glass-card:hover { border-color: rgba(251, 191, 36, 0.55); transform: translateY(-2px); }
     .tab-active { background: #f59e0b; color: #030712; font-weight: 700; }
-    /* 3D Flashcard Flip */
     .flip-card { perspective: 1000px; height: 220px; cursor: pointer; }
     .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
@@ -24,416 +23,554 @@
 <body class="antialiased selection:bg-amber-400 selection:text-slate-950">
 
   <!-- TOP NAVIGATION -->
-  <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-amber-500/20">
-    <div class="max-w-7xl mx-auto px-5 py-3.5 flex flex-wrap justify-between items-center gap-4">
+  <nav class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-amber-500/25">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
       <div class="flex items-center gap-3">
         <div class="h-11 w-11 rounded-xl royal-gradient border border-amber-400/70 flex items-center justify-center text-amber-400 arabic-font text-2xl shadow-lg">ك</div>
         <div>
           <h1 class="text-xl font-extrabold tracking-tight text-white">KANZ-UL-<span class="text-amber-400">ULOOM</span></h1>
-          <p class="text-[11px] text-emerald-400 uppercase tracking-widest">Deen & Dunya Digital University</p>
+          <p id="hijriDateBadge" class="text-[11px] text-emerald-400 font-semibold">Islamic & Global Digital University</p>
         </div>
       </div>
-      <div class="flex flex-wrap gap-2 text-xs md:text-sm font-medium">
-        <a href="#uloom-hub" class="px-3 py-1.5 rounded-lg hover:bg-emerald-950 text-slate-200 hover:text-amber-400 transition">Deen & Dunya Hub</a>
-        <a href="#library" class="px-3 py-1.5 rounded-lg hover:bg-emerald-950 text-slate-200 hover:text-amber-400 transition">Digital Library</a>
-        <a href="#science-bridge" class="px-3 py-1.5 rounded-lg hover:bg-emerald-950 text-slate-200 hover:text-amber-400 transition">Quran & Science</a>
-        <a href="#flashcards" class="px-3 py-1.5 rounded-lg hover:bg-emerald-950 text-slate-200 hover:text-amber-400 transition">3D Flashcards</a>
-        <a href="#exam-center" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition">Mock Exam & Quiz</a>
+      <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+        <a href="#pak-boards" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-950 text-amber-300 transition">Pak Boards (9-12)</a>
+        <a href="#higher-edu" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-950 text-slate-200 hover:text-amber-400 transition">BA / BS / MPhil</a>
+        <a href="#hadith-sanad" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-950 text-emerald-300 hover:text-amber-400 transition">Hadith & Sanad</a>
+        <a href="#global-library" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-950 text-slate-200 hover:text-amber-400 transition">World Books</a>
+        <a href="#smart-study" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-950 text-slate-200 hover:text-amber-400 transition">Smart Study</a>
+        <a href="#exam-center" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition">Timed Exam</a>
       </div>
     </div>
   </nav>
 
   <!-- HERO BANNER -->
-  <header class="max-w-7xl mx-auto px-5 pt-7 pb-6">
-    <div class="royal-gradient rounded-3xl p-7 md:p-10 border border-amber-400/30 shadow-2xl grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+  <header class="max-w-7xl mx-auto px-4 pt-6 pb-5">
+    <div class="royal-gradient rounded-3xl p-6 md:p-9 border border-amber-400/30 shadow-2xl grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
       <div class="lg:col-span-2 space-y-3">
-        <p class="arabic-font text-2xl text-amber-400">وَقُل رَّبِّ زِدْنِي عِلْمًا — "My Lord, increase me in knowledge."</p>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight">
-          One Portal for <span class="text-emerald-400">Deeni Uloom</span> & <span class="text-amber-400">Worldly Sciences</span>
+        <p class="arabic-font text-2xl text-amber-400">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ — "Seeking knowledge is an obligation upon every Muslim."</p>
+        <h2 class="text-2xl md:text-4xl font-extrabold text-white leading-tight">
+          Matric to MPhil, <span class="text-emerald-400">All Pakistan Boards</span>, <span class="text-amber-400">World Books</span> & <span class="text-emerald-300">Authentic Hadith</span>
         </h2>
-        <p class="text-slate-300 text-sm md:text-base max-w-2xl">
-          Explore authentic Islamic books, Modern Science, IT & World History, revise with 3D Flip Flashcards, and test yourself with a timed Exam Simulator & Certificate.
+        <p class="text-slate-300 text-sm max-w-2xl">
+          Complete textbooks, lectures, smart notes for BISE Boards & Federal Board, BA/BS/MPhil courses of every field, international curriculum books, and Hadith with full Sanad & Reference.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <a href="#library" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition">Explore Books Library</a>
-          <a href="#exam-center" class="bg-slate-950/80 hover:bg-slate-900 border border-emerald-500/50 text-emerald-300 font-semibold px-5 py-2.5 rounded-xl text-sm transition">Start Exam Prep</a>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a href="#pak-boards" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs md:text-sm transition">Matric & Inter Portal</a>
+          <a href="#higher-edu" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs md:text-sm transition">BA / BS / MPhil Courses</a>
+          <a href="#hadith-sanad" class="bg-slate-950 border border-amber-400/50 text-amber-300 font-bold px-4 py-2 rounded-xl text-xs md:text-sm transition">Deeni Uloom & Sanad</a>
         </div>
       </div>
 
-      <!-- STUDENT FOCUS STUDIO WIDGET -->
-      <div class="bg-slate-950/90 border border-amber-400/40 rounded-2xl p-5 text-center space-y-3 shadow-xl">
+      <!-- QURAN TILAWAT & POMODORO STUDIO -->
+      <div class="bg-slate-950/90 border border-amber-400/40 rounded-2xl p-4 space-y-3 shadow-xl">
         <div class="flex justify-between items-center text-xs">
-          <span class="text-emerald-400 font-bold uppercase tracking-wider">Study Focus Timer</span>
-          <span class="bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded">Pomodoro 25m</span>
+          <span class="text-emerald-400 font-bold uppercase">Study Focus & Tilawat</span>
+          <span id="studyTimerDisplay" class="font-mono font-extrabold text-amber-400 text-base">25:00</span>
         </div>
-        <p id="studyTimerDisplay" class="text-4xl font-mono font-extrabold text-white">25:00</p>
-        <div class="flex justify-center gap-2">
-          <button id="startTimerBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-lg">Start</button>
-          <button id="resetTimerBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-4 py-2 rounded-lg">Reset</button>
+        <div class="flex gap-2">
+          <button id="startTimerBtn" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-1.5 rounded-lg">Start Focus</button>
+          <button id="resetTimerBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-3 py-1.5 rounded-lg">Reset</button>
         </div>
-        <p class="text-[11px] text-slate-400">Stay focused while studying Deen & Dunya modules.</p>
+        <select id="surahSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+          <option value="https://server8.mp3quran.net/afs/001.mp3">Tilawat: Surah Al-Fatihah</option>
+          <option value="https://server8.mp3quran.net/afs/036.mp3">Tilawat: Surah Ya-Sin</option>
+          <option value="https://server8.mp3quran.net/afs/055.mp3">Tilawat: Surah Ar-Rahman</option>
+          <option value="https://server8.mp3quran.net/afs/067.mp3">Tilawat: Surah Al-Mulk</option>
+        </select>
+        <audio id="quranAudioPlayer" controls class="w-full h-8">
+          <source src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg" />
+        </audio>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-5 space-y-14 pb-20">
+  <main class="max-w-7xl mx-auto px-4 space-y-14 pb-20">
 
-    <!-- SECTION 1: DEEN & DUNYA SEPARATE ULOOM PORTAL -->
-    <section id="uloom-hub" class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <!-- SECTION 1: ALL PAKISTAN BOARDS (MATRIC & INTERMEDIATE BOOKS, LECTURES & SMART NOTES) -->
+    <section id="pak-boards" class="glass-card rounded-3xl p-6 md:p-8 space-y-6 border-amber-400/35">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-800 pb-4">
         <div>
-          <h3 class="text-2xl font-extrabold text-white">Deen & Dunya Knowledge Departments</h3>
-          <p class="text-sm text-slate-400">Switch between Sacred Islamic Sciences and Modern Worldly Subjects to study notes.</p>
+          <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Pakistan National Curriculum Hub</span>
+          <h3 class="text-2xl font-extrabold text-white">All Pakistan Boards — Matric & Intermediate (9th, 10th, 11th, 12th)</h3>
+          <p class="text-xs text-slate-400 mt-1">Select your Board & Class to access Textbooks, Video/Text Lectures, Smart Notes & Pairing Schemes.</p>
         </div>
-        <div class="inline-flex bg-slate-900 p-1.5 rounded-xl border border-slate-800">
-          <button id="btnDeenDept" class="tab-active px-5 py-2 rounded-lg text-sm transition">Deeni Uloom (Islamic)</button>
-          <button id="btnDunyaDept" class="px-5 py-2 rounded-lg text-sm text-slate-300 hover:text-white transition">Dunyavi Uloom (Worldly)</button>
+        <div class="flex flex-wrap gap-2">
+          <select id="pakBoardSelect" class="bg-slate-950 border border-amber-400/50 rounded-xl px-3.5 py-2 text-xs md:text-sm text-white outline-none">
+            <option value="Punjab Boards (BISE Lahore, Gujranwala, Faisalabad, Multan, Rawalpindi)">Punjab Boards (All BISE)</option>
+            <option value="Federal Board (FBISE Islamabad)">Federal Board (FBISE)</option>
+            <option value="Sindh Boards (Karachi, Hyderabad, Sukkur)">Sindh Boards (BSEK / BIEK)</option>
+            <option value="KPK Boards (Peshawar, Abbottabad, Swat, Mardan)">KPK Boards (BISE)</option>
+            <option value="Balochistan Board (Quetta) & AJK Board">Balochistan & AJK Boards</option>
+          </select>
+          <select id="pakClassSelect" class="bg-slate-950 border border-emerald-500/50 rounded-xl px-3.5 py-2 text-xs md:text-sm text-emerald-300 font-bold outline-none">
+            <option value="9th">9th Class (Matric Part-I)</option>
+            <option value="10th">10th Class (Matric Part-II)</option>
+            <option value="11th">11th Class (FSc / ICS / FA Part-I)</option>
+            <option value="12th">12th Class (FSc / ICS / FA Part-II)</option>
+          </select>
         </div>
       </div>
 
-      <div id="deptCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="pakBoardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- SECTION 2: DIGITAL LIBRARY (SEARCH + FILTER + ADD BOOK + BOOKMARK) -->
-    <section id="library" class="space-y-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <!-- SECTION 2: HIGHER EDUCATION HUB (BA, BS, MPHIL & PHD — EVERY FIELD) -->
+    <section id="higher-edu" class="space-y-6">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
         <div>
-          <h3 class="text-2xl font-extrabold text-white">Al-Kanz Digital Library & Book Vault</h3>
-          <p class="text-sm text-slate-400">Search Deeni & Dunyavi books, read summaries, bookmark favorites, or add your own books.</p>
+          <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">HEC Recognized University Programs</span>
+          <h3 class="text-2xl font-extrabold text-white">BA, BS, MPhil & PhD Courses (Every Field)</h3>
+          <p class="text-sm text-slate-400">Filter by degree level or faculty to view core subjects, credit outlines & research modules.</p>
         </div>
-        <button id="toggleAddBookBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow transition self-start">
-          + Add New Book
+        <div class="flex flex-wrap gap-2">
+          <button data-deg="All" class="deg-filter-btn tab-active px-4 py-2 rounded-xl text-xs font-bold">All Degrees</button>
+          <button data-deg="BA / ADP" class="deg-filter-btn bg-slate-900 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold">BA / ADP (2-Yr)</button>
+          <button data-deg="BS (4-Year)" class="deg-filter-btn bg-slate-900 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold">BS (4-Year Hons)</button>
+          <button data-deg="MPhil / MS" class="deg-filter-btn bg-slate-900 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold">MPhil / MS Research</button>
+        </div>
+      </div>
+
+      <div id="higherEduGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SECTION 3: DEENI ULOOM & HADITH WITH FULL SANAD & HAWALA -->
+    <section id="hadith-sanad" class="glass-card rounded-3xl p-6 md:p-8 space-y-6 border-emerald-500/40">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Authentic Islamic Sciences (Ba-Hawala & Ba-Sanad)</span>
+          <h3 class="text-2xl font-extrabold text-white">Deeni Uloom & Sahih Ahadith (Mukammal Sanad aur Hawala ke Sath)</h3>
+          <p class="text-xs text-slate-400 mt-1">Har Hadith ke sath Arabic Matan, Tarjuma, Mukammal Sanad (Chain of Narrators) aur Asli Kitab ka Hawala darj hai.</p>
+        </div>
+        <select id="hadithTopicFilter" class="bg-slate-950 border border-amber-400/50 rounded-xl px-4 py-2 text-xs md:text-sm text-amber-300 outline-none">
+          <option value="All">All Authentic Ahadith & Deeni Uloom</option>
+          <option value="Ilm">Fazilat-e-Ilm (Seeking Knowledge)</option>
+          <option value="Niyyah">Ikhlas & Niyyah (Intentions)</option>
+          <option value="Akhlaq">Akhlaq & Character</option>
+          <option value="Quran">Fazilat-e-Quran</option>
+        </select>
+      </div>
+
+      <div id="hadithSanadGrid" class="space-y-5"></div>
+    </section>
+
+    <!-- SECTION 4: WORLD CURRICULUM & INTERNATIONAL BOOKS VAULT (DUNYA KE TAMAM MAMALIK) -->
+    <section id="global-library" class="space-y-6">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-blue-400 font-bold">International Curriculum & World Library</span>
+          <h3 class="text-2xl font-extrabold text-white">Dunya Ke Tamam Mamalik Ki Mashhoor Books & Curriculum</h3>
+          <p class="text-sm text-slate-400">Explore textbooks & classics studied in USA, UK, Saudi Arabia, Egypt, Turkey, Germany, Japan & Pakistan.</p>
+        </div>
+        <button id="toggleAddBookBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow transition">
+          + Add Country / Subject Book
         </button>
       </div>
 
-      <!-- ADD BOOK FORM (HIDDEN BY DEFAULT) -->
+      <!-- ADD BOOK FORM -->
       <div id="addBookForm" class="hidden glass-card rounded-2xl p-6 space-y-4 border-emerald-500/40">
-        <h4 class="text-lg font-bold text-amber-400">Add a New Book to Kanz-ul-Uloom Library</h4>
+        <h4 class="text-base font-bold text-amber-400">Add a New Book from Any Country or Field</h4>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <input id="newBookTitle" type="text" placeholder="Book Title (e.g. Riyad-us-Saliheen)" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400" />
-          <input id="newBookAuthor" type="text" placeholder="Author Name" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400" />
-          <select id="newBookCategory" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400">
-            <option value="Deen">Deeni Uloom</option>
-            <option value="Dunya">Dunyavi Uloom</option>
-          </select>
-          <input id="newBookSubject" type="text" placeholder="Subject (e.g. Hadith / Physics)" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400" />
+          <input id="newBookTitle" type="text" placeholder="Book Title" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white outline-none" />
+          <input id="newBookAuthor" type="text" placeholder="Author / Scholar" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white outline-none" />
+          <input id="newBookCountry" type="text" placeholder="Country (e.g. UK, Saudi Arabia, Japan)" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white outline-none" />
+          <input id="newBookField" type="text" placeholder="Field (e.g. BS Physics / Hadith / Medicine)" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white outline-none" />
         </div>
-        <textarea id="newBookSummary" rows="2" placeholder="Write key lessons or summary of this book..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-amber-400"></textarea>
-        <button id="saveBookBtn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2 rounded-xl text-sm">Save Book to Library</button>
+        <textarea id="newBookSummary" rows="2" placeholder="Write key concepts, chapters, or summary..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-sm text-white outline-none"></textarea>
+        <button id="saveBookBtn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2 rounded-xl text-xs">Save to World Library</button>
       </div>
 
-      <!-- SEARCH & CATEGORY FILTERS -->
       <div class="flex flex-col md:flex-row gap-3">
-        <input id="bookSearchInput" type="text" placeholder="Search by book title, author, or subject..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-amber-400" />
-        <div class="flex gap-2">
-          <button data-filter="All" class="book-filter-btn tab-active px-4 py-2 rounded-xl text-xs font-bold">All Books</button>
-          <button data-filter="Deen" class="book-filter-btn bg-slate-900 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold">Deen</button>
-          <button data-filter="Dunya" class="book-filter-btn bg-slate-900 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold">Dunya</button>
-          <button data-filter="Saved" class="book-filter-btn bg-slate-900 text-amber-400 px-4 py-2 rounded-xl text-xs font-bold">★ Bookmarked</button>
+        <input id="bookSearchInput" type="text" placeholder="Search by country (USA, UK, Saudi Arabia, Pakistan, Germany, Japan), book, or field..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-amber-400" />
+        <div class="flex flex-wrap gap-2">
+          <button data-country="All" class="country-filter-btn tab-active px-3.5 py-2 rounded-xl text-xs font-bold">All Countries</button>
+          <button data-country="Pakistan" class="country-filter-btn bg-slate-900 text-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold">Pakistan</button>
+          <button data-country="UK & USA" class="country-filter-btn bg-slate-900 text-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold">UK & USA</button>
+          <button data-country="Saudi & Egypt" class="country-filter-btn bg-slate-900 text-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold">Saudi & Egypt</button>
+          <button data-country="Europe & Asia" class="country-filter-btn bg-slate-900 text-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold">Germany / Japan / Turkey</button>
         </div>
       </div>
 
-      <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="globalBooksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- SECTION 3: QURAN & MODERN SCIENCE BRIDGE (UNIQUE FEATURE) -->
-    <section id="science-bridge" class="glass-card rounded-3xl p-7 md:p-8 space-y-6">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-        <div>
-          <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Unique Research Explorer</span>
-          <h3 class="text-2xl font-extrabold text-white mt-1">The Quran & Modern Science Bridge</h3>
+    <!-- SECTION 5: SMART STUDY GENERATOR & 3D FLASHCARDS -->
+    <section id="smart-study" class="space-y-6">
+      <div class="glass-card rounded-3xl p-6 md:p-8 space-y-5 border-amber-400/35">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Smart Study Assistant</span>
+            <h3 class="text-2xl font-extrabold text-white">Smart Study Plan & Active Recall Generator</h3>
+          </div>
+          <div class="flex gap-2">
+            <select id="smartLevelSelect" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white outline-none">
+              <option value="Matric / Inter Board Exams">Matric / Inter Board Exams</option>
+              <option value="BS / University Semester">BS / University Semester</option>
+              <option value="MPhil / MS Thesis & Research">MPhil / MS Thesis & Research</option>
+              <option value="Dars-e-Nizami / Hadith & Tafsir">Dars-e-Nizami / Hadith & Tafsir</option>
+            </select>
+            <button id="generateSmartPlanBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs">Generate Smart Routine</button>
+          </div>
         </div>
-        <select id="scienceTopicSelect" class="bg-slate-950 border border-amber-400/50 rounded-xl px-4 py-2 text-sm text-amber-300 outline-none">
-          <option value="0">1. Expanding Universe (Cosmology)</option>
-          <option value="1">2. Barrier Between Two Seas (Oceanography)</option>
-          <option value="2">3. Origin of Life from Water (Biology)</option>
-          <option value="3">4. Iron Sent Down from Space (Astrophysics)</option>
-        </select>
+        <div id="smartStudyOutput" class="bg-slate-950/90 border border-slate-800 rounded-2xl p-5 text-sm text-slate-200 leading-relaxed">
+          Select your study level above and click <strong>"Generate Smart Routine"</strong> to get a scientifically proven Pomodoro + Spaced Repetition + Deen/Dunya balanced daily study schedule!
+        </div>
       </div>
-      <div id="scienceBridgeContent" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2"></div>
-    </section>
 
-    <!-- SECTION 4: 3D FLIP FLASHCARDS FOR EXAM REVISION -->
-    <section id="flashcards" class="space-y-5">
-      <div class="flex justify-between items-center">
-        <div>
-          <h3 class="text-2xl font-extrabold text-white">3D Interactive Exam Flashcards</h3>
-          <p class="text-sm text-slate-400">Click any card to flip it and reveal the answer before taking the exam!</p>
-        </div>
-      </div>
+      <!-- 3D FLASHCARDS -->
       <div id="flashcardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
 
-    <!-- SECTION 5: ADAPTIVE MOCK EXAM SIMULATOR + CERTIFICATE -->
-    <section id="exam-center" class="glass-card rounded-3xl p-7 md:p-9 space-y-6 border-amber-400/40">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-800 pb-4">
+    <!-- SECTION 6: TIMED MOCK EXAM SIMULATOR + CERTIFICATE -->
+    <section id="exam-center" class="glass-card rounded-3xl p-6 md:p-8 space-y-6 border-amber-400/40">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-slate-800 pb-4">
         <div>
-          <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Assessment & Certification</span>
-          <h3 class="text-2xl font-extrabold text-white">Kanz-ul-Uloom Mock Exam Simulator</h3>
+          <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Timed Assessment & Certification</span>
+          <h3 class="text-2xl font-extrabold text-white">Kanz-ul-Uloom Timed Exam Simulator</h3>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-          <input id="studentNameInput" type="text" placeholder="Enter Your Name for Certificate" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none focus:border-amber-400" />
+          <span id="examClockBadge" class="hidden bg-rose-950 border border-rose-500 text-rose-300 font-mono font-bold px-3.5 py-2 rounded-xl text-sm">⏱ 03:00</span>
+          <input id="studentNameInput" type="text" placeholder="Your Full Name for Certificate" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none focus:border-amber-400" />
           <select id="quizCategorySelect" class="bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
-            <option value="all">Combined (Deen + Dunya)</option>
-            <option value="deen">Deeni Uloom Only</option>
-            <option value="dunya">Dunyavi Science & GK Only</option>
+            <option value="all">Combined (Boards + BS + Hadith)</option>
+            <option value="deen">Deeni Uloom & Hadith Sanad</option>
+            <option value="dunya">Pak Boards & University Science</option>
           </select>
-          <button id="startQuizBtn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2 rounded-xl text-sm transition">Start Exam</button>
+          <button id="startQuizBtn" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2 rounded-xl text-sm transition">Start Timed Exam</button>
         </div>
       </div>
-
-      <div id="quizArea" class="min-h-[220px] flex flex-col justify-center">
-        <p class="text-slate-400 text-center text-sm">Enter your name, select a subject category above, and click <strong>"Start Exam"</strong> to test your knowledge and earn your certificate!</p>
-      </div>
-    </section>
-
-    <!-- SECTION 6: STUDENT STUDY VAULT & ZAKAT/TASBIH QUICK TOOLS -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- Personal Study Notes Vault -->
-      <div class="glass-card rounded-2xl p-6 space-y-4">
-        <div class="flex justify-between items-center">
-          <h4 class="text-lg font-bold text-white">Personal Study Notes Vault</h4>
-          <span class="text-xs text-emerald-400">Auto-Saved in Browser</span>
-        </div>
-        <textarea id="studyNotesArea" rows="5" placeholder="Write your exam formulas, Hadith notes, or daily study targets here..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 outline-none focus:border-amber-400"></textarea>
-        <button id="saveNotesBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-2 rounded-xl text-xs">Save Notes</button>
-      </div>
-
-      <!-- Quick Islamic Utilities (Tasbih + Zakat) -->
-      <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
-        <div class="flex justify-between items-center">
-          <h4 class="text-lg font-bold text-white">Quick Azkār & Zakat Utility</h4>
-          <button id="tasbihResetBtn" class="text-xs bg-slate-800 px-3 py-1 rounded text-slate-300">Reset Tasbih</button>
-        </div>
-        <div class="bg-slate-950 rounded-xl p-4 flex items-center justify-between border border-emerald-900/60">
-          <div>
-            <p class="arabic-font text-2xl text-amber-400">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
-            <p class="text-xs text-slate-400">SubhanAllahi wa bihamdihi</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <span id="tasbihCounter" class="text-3xl font-mono font-bold text-white">0</span>
-            <button id="tasbihTapBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm">+1</button>
-          </div>
-        </div>
-        <div class="flex gap-2">
-          <input id="quickWealthInput" type="number" placeholder="Total Net Wealth (PKR) for 2.5% Zakat" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
-          <button id="quickZakatBtn" class="bg-amber-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs">Calculate</button>
-        </div>
-        <p id="quickZakatOutput" class="text-xs text-emerald-400 font-semibold">Payable Zakat: PKR 0</p>
+      <div id="quizArea" class="min-h-[200px] flex flex-col justify-center">
+        <p class="text-slate-400 text-center text-sm">Enter your name, select a category, and click <strong>"Start Timed Exam"</strong> to test yourself and earn your official certificate!</p>
       </div>
     </section>
+
   </main>
 
-  <!-- BOOK READER MODAL -->
-  <div id="bookModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-amber-400/50 rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex justify-between items-start">
+  <!-- UNIVERSAL LECTURE / NOTES / BOOK READER MODAL -->
+  <div id="studyModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-amber-400/50 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-start border-b border-slate-800 pb-3">
         <div>
-          <span id="modalBadge" class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-950 text-emerald-300">Deen</span>
-          <h3 id="modalTitle" class="text-xl font-extrabold text-white mt-2">Book Title</h3>
-          <p id="modalAuthor" class="text-xs text-amber-400">Author</p>
+          <span id="modalBadge" class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-950 text-emerald-300">Module</span>
+          <h3 id="modalTitle" class="text-xl font-extrabold text-white mt-2">Title</h3>
+          <p id="modalSub" class="text-xs text-amber-400">Subtitle</p>
         </div>
-        <button id="closeModalBtn" class="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
       </div>
-      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-sm text-slate-200 leading-relaxed" id="modalSummary"></div>
+      <div id="modalBody" class="space-y-3 text-sm text-slate-200 leading-relaxed"></div>
     </div>
   </div>
 
   <script>
-    // 1. DEEN & DUNYA DEPARTMENTS DATA
-    const departments = {
-      Deen: [
-        { title: "Uloom-ul-Quran & Tafsir", tag: "Sacred Text", desc: "Study Makki & Madani revelations, Asbab-un-Nuzul (reasons of revelation), and thematic lessons of the Holy Quran." },
-        { title: "Hadith & Usool-e-Hadith", tag: "Prophetic Tradition", desc: "Understand Sahih Sittah (Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah) and chains of narration (Isnad)." },
-        { title: "Seerat-un-Nabi ﷺ & Islamic History", tag: "History", desc: "Chronological study from Makkah to Madinah, Khulafa-e-Rashideen, and the Golden Age of Baghdad & Cordoba." },
-        { title: "Islamic Jurisprudence (Fiqh)", tag: "Law & Ethics", desc: "Comprehensive principles of Ibadah (worship), Mu'amalat (halal trade & finance), and moral character." },
-        { title: "Aqeedah & Islamic Philosophy", tag: "Theology", desc: "Foundations of Tawheed, rational proofs of faith, and responses to modern philosophical questions." },
-        { title: "Arabic Grammar (Nahw & Sarf)", tag: "Language", desc: "Master classical Quranic Arabic roots, verb conjugations, and sentence structure directly." }
+    // HIJRI DATE & QURAN AUDIO
+    try {
+      const hijri = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+      document.getElementById("hijriDateBadge").textContent = `Hijri: ${hijri} • All Pakistan & World Portal`;
+    } catch (e) {}
+
+    const surahSelect = document.getElementById("surahSelect");
+    const quranPlayer = document.getElementById("quranAudioPlayer");
+    surahSelect.onchange = () => { quranPlayer.src = surahSelect.value; quranPlayer.play(); };
+
+    let studySec = 1500, timerInterval = null;
+    document.getElementById("startTimerBtn").onclick = () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (studySec > 0) studySec--;
+        const m = String(Math.floor(studySec / 60)).padStart(2, "0");
+        const s = String(studySec % 60).padStart(2, "0");
+        document.getElementById("studyTimerDisplay").textContent = `${m}:${s}`;
+      }, 1000);
+    };
+    document.getElementById("resetTimerBtn").onclick = () => {
+      clearInterval(timerInterval); timerInterval = null; studySec = 1500;
+      document.getElementById("studyTimerDisplay").textContent = "25:00";
+    };
+
+    // MODAL HELPER
+    window.openUniversalModal = (badge, title, sub, bodyHtml) => {
+      document.getElementById("modalBadge").textContent = badge;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalSub").textContent = sub;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      document.getElementById("studyModal").classList.remove("hidden");
+    };
+    document.getElementById("closeModalBtn").onclick = () => document.getElementById("studyModal").classList.add("hidden");
+
+    // 1. ALL PAKISTAN BOARDS DATA (9TH, 10TH, 11TH, 12TH)
+    const pakSubjectsData = {
+      "9th": [
+        { sub: "Physics (9th)", ch: "9 Chapters • Kinematics, Dynamics, Gravitation, Work & Energy", lecture: "Lecture 1: Physical Quantities & Measurement — Base units (meter, kilogram, second, ampere, kelvin, mole, candela) and Vernier Callipers least count = 0.01 cm.", notes: "Smart Tip: Memorize all SI base units & Newton's 3 Laws of Motion with numerical formulas (F = ma, W = mg)." },
+        { sub: "Chemistry (9th)", ch: "8 Chapters • Fundamentals, Atomic Structure, Periodic Table, Bonding", lecture: "Lecture 1: Branches of Chemistry & Mole Concept — 1 Mole = 6.022 × 10²³ particles (Avogadro's Number).", notes: "Smart Tip: Practice electronic configuration (1s², 2s², 2p⁶) up to Atomic Number 20." },
+        { sub: "Mathematics (9th)", ch: "17 Chapters • Matrices, Logarithms, Algebraic Expressions, Geometry", lecture: "Lecture 1: Matrices & Determinants — Cramer's Rule and Matrix Inversion Method for solving simultaneous linear equations.", notes: "Smart Tip: Exercise 1.6, 2.4, 3.4 & Theorem 12.1.1 are guaranteed Board Long Questions!" },
+        { sub: "Biology / Computer (9th)", ch: "9 Chapters (Bio) / 5 Chapters (CS Python & Flowcharts)", lecture: "Lecture 1: Cell Biology (Mitochondria = Powerhouse of Cell) & Problem Solving Flowcharts.", notes: "Smart Tip: Draw neat labeled diagrams of Prokaryotic vs Eukaryotic cells." },
+        { sub: "Islamiyat Lazmi (9th)", ch: "Quranic Surahs, Selected Ahadith, Seerat-un-Nabi ﷺ & Akhlaq", lecture: "Lecture 1: Tarjuma-tul-Quran & Ahadith Nabawi ﷺ with contextual explanation.", notes: "Smart Tip: Write Arabic Ayah/Hadith references cleanly with markers to score 48+/50." },
+        { sub: "English & Urdu (9th)", ch: "Prose, Poetry, Grammar, Comprehension & Letters/Stories", lecture: "Lecture 1: Tenses, Active/Passive Voice, Urdu Tashreeh & Khulasa writing techniques.", notes: "Smart Tip: Always mention Poet/Author name at the start of Tashreeh." }
       ],
-      Dunya: [
-        { title: "Modern Physics & Space Science", tag: "Natural Science", desc: "Quantum mechanics, relativity, black holes, thermodynamics, and astrophysics for competitive exams." },
-        { title: "Computer Science & Artificial Intelligence", tag: "Technology", desc: "Algorithms, Cloud Computing, Data Structures, Cybersecurity, and Machine Learning fundamentals." },
-        { title: "World History & Geopolitics", tag: "Humanities", desc: "Ancient civilizations, Industrial Revolution, World Wars, and modern international relations." },
-        { title: "Mathematics & Quantitative Logic", tag: "Analytical", desc: "Algebra, Calculus, Probability, and analytical reasoning skills essential for entry tests." },
-        { title: "Biology & Human Genetics", tag: "Life Sciences", desc: "Cell biology, DNA sequencing, human physiology, and modern medical breakthroughs." },
-        { title: "Economics & Global Finance", tag: "Commerce", desc: "Macroeconomics, monetary policy, Islamic banking vs conventional banking, and global markets." }
+      "10th": [
+        { sub: "Physics (10th)", ch: "Simple Harmonic Motion, Sound, Optics, Electrostatics, Current Electricity", lecture: "Lecture 1: Ohm's Law (V = IR) & Series vs Parallel Resistor Combinations.", notes: "Smart Tip: Practice Mirror & Lens formula numericals (1/f = 1/p + 1/q)." },
+        { sub: "Chemistry (10th)", ch: "Chemical Equilibrium, Acids/Bases/Salts, Organic Chemistry, Hydrocarbons", lecture: "Lecture 1: Law of Mass Action & pH Scale (pH + pOH = 14).", notes: "Smart Tip: Memorize functional groups (-OH Alcohol, -COOH Carboxylic Acid) & IUPAC naming." },
+        { sub: "Mathematics (10th)", ch: "Quadratic Equations, Partial Fractions, Sets & Functions, Trigonometry", lecture: "Lecture 1: Solving Quadratic Equations by Factorization, Completing Square & Quadratic Formula.", notes: "Smart Tip: Chapter 1, 2, 4 & Circle Theorems give 100% full marks in Board exams." },
+        { sub: "Biology / Computer (10th)", ch: "Gaseous Exchange, Homeostasis, Inheritance (DNA) / C-Language Programming", lecture: "Lecture 1: Mendel's Laws of Inheritance & C-Language Loops (for, while).", notes: "Smart Tip: Practice C-language printf/scanf syntax carefully." },
+        { sub: "Pakistan Studies (10th)", ch: "History of Pakistan (1971–Present), Foreign Relations, Economic Development", lecture: "Lecture 1: 1973 Constitution of Pakistan & Pakistan's Relations with Neighboring & Muslim Countries.", notes: "Smart Tip: Use headings with exact dates for long questions." },
+        { sub: "Tarjuma-tul-Quran (10th)", ch: "Selected Makki Surahs (Al-An'am, Al-A'raf, Yunus, Hud, Yusuf, Ibrahim)", lecture: "Lecture 1: Central themes of Makki Surahs — Tawheed, Risalat, and Akhirah.", notes: "Smart Tip: Memorize key Quranic vocabulary meanings for objective MCQs." }
+      ],
+      "11th": [
+        { sub: "FSc Physics (11th)", ch: "Vectors & Equilibrium, Motion & Force, Work/Energy, Fluid Dynamics, Waves", lecture: "Lecture 1: Scalar & Vector Products, Projectile Motion & Bernoulli's Equation.", notes: "Smart Tip: Derive escape velocity & terminal velocity equations step-by-step." },
+        { sub: "FSc Chemistry (11th)", ch: "Stoichiometry, Atomic Structure, Gases, Thermodynamics, Electrochemistry", lecture: "Lecture 1: Ideal Gas Equation (PV = nRT) & Hess's Law of Constant Heat Summation.", notes: "Smart Tip: Limiting reactant numericals appear every year in Board & MDCAT." },
+        { sub: "FSc Biology / ICS Math (11th)", ch: "Enzymes, Bioenergetics, Kingdom Plantae/Animalia / Trigonometry & Matrices", lecture: "Lecture 1: Mechanism of Enzyme Action (Lock & Key vs Induced Fit) & Trigonometric Identities.", notes: "Smart Tip: Chapter 9–14 Trigonometry makes up 45% of 1st Year Math paper." },
+        { sub: "ICS Computer Science (11th)", ch: "IT Basics, Networks, Data Communication, OS & MS Office", lecture: "Lecture 1: OSI 7-Layer Networking Model & LAN/WAN Topologies.", notes: "Smart Tip: Compare TCP/IP vs OSI layers in tabular format." },
+        { sub: "Islamiyat & Tarjuma (11th)", ch: "Surah Al-Baqarah & Surah Aal-e-Imran Selected Verses & Pillars of Islam", lecture: "Lecture 1: Tafsir & Legal Rulings in Surah Al-Baqarah.", notes: "Smart Tip: Quote exact Ayah numbers for maximum marks." },
+        { sub: "English Book-I & III (11th)", ch: "Short Stories, Plays, Poems, Moral Stories & Applications", lecture: "Lecture 1: Pair of Words, Punctuation & Stanza Reference to Context.", notes: "Smart Tip: Learn 50 high-frequency Pair of Words for guaranteed 5/5 marks." }
+      ],
+      "12th": [
+        { sub: "FSc Physics (12th)", ch: "Electrostatics, Electromagnetism, AC Circuits, Modern Physics, Nuclear Physics", lecture: "Lecture 1: Gauss's Law, Ampere's Law, Photoelectric Effect & Einstein's E = mc².", notes: "Smart Tip: Modern Physics (Ch 19–21) is easiest and highest-scoring for Board + ECAT/MDCAT." },
+        { sub: "FSc Chemistry (12th)", ch: "Periodic Classification, s/p/d-Block Elements, Organic Reactions, Biomolecules", lecture: "Lecture 1: Benzene Electrophilic Substitution & Aldol Condensation.", notes: "Smart Tip: Make a reaction roadmap chart for Alkanes → Alkenes → Alcohols → Acids." },
+        { sub: "FSc Biology / ICS Math (12th)", ch: "Homeostasis, Nervous Coordination, Genetics, Evolution / Calculus (Limits, Derivatives, Integration)", lecture: "Lecture 1: Nerve Impulse Transmission & Differentiation/Integration Rules.", notes: "Smart Tip: Chapter 2 (Differentiation) & Chapter 3 (Integration) carry 50+ marks in 2nd Year Math!" },
+        { sub: "ICS C-Programming & Database (12th)", ch: "RDBMS, MS Access, C-Language Functions, Arrays & File Handling", lecture: "Lecture 1: Primary/Foreign Keys, Normalization & C-Language Pointers/Functions.", notes: "Smart Tip: Practice writing complete C programs on paper." },
+        { sub: "Pakistan Studies (12th)", ch: "Ideology of Pakistan, Initial Problems, Constitutional History & Geography", lecture: "Lecture 1: Two-Nation Theory, Objectives Resolution 1949 & CPEC/Geo-strategic Importance.", notes: "Smart Tip: Highlight quotes of Quaid-e-Azam & Allama Iqbal." },
+        { sub: "English Book-II & Mr. Chips (12th)", ch: "Modern Prose, Heroes, Goodbye Mr. Chips, Essays & Idioms", lecture: "Lecture 1: Character Sketch of Mr. Chips & Essay Writing Structure.", notes: "Smart Tip: Prepare 4 multi-purpose essays (Science, Education, Patriotism, Social Issues)." }
       ]
     };
 
-    const deptGrid = document.getElementById("deptCardsGrid");
-    const btnDeen = document.getElementById("btnDeenDept");
-    const btnDunya = document.getElementById("btnDunyaDept");
-
-    function renderDept(type) {
-      deptGrid.innerHTML = departments[type].map(item => `
-        <div class="glass-card rounded-2xl p-5 space-y-2.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${type === 'Deen' ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950 text-amber-300'}">${item.tag}</span>
-          <h4 class="text-lg font-bold text-white">${item.title}</h4>
-          <p class="text-sm text-slate-300 leading-relaxed">${item.desc}</p>
+    function renderPakBoards() {
+      const board = document.getElementById("pakBoardSelect").value;
+      const cls = document.getElementById("pakClassSelect").value;
+      const list = pakSubjectsData[cls];
+      document.getElementById("pakBoardsGrid").innerHTML = list.map((item, i) => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-950 text-amber-300">${cls} Class • ${board.split('(')[0].trim()}</span>
+            <h4 class="text-lg font-bold text-white mt-2">${item.sub}</h4>
+            <p class="text-xs text-slate-300 mt-1.5">${item.ch}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openBoardModal('${cls}', ${i}, 'lecture')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 rounded-xl">Book & Lecture</button>
+            <button onclick="openBoardModal('${cls}', ${i}, 'notes')" class="flex-1 bg-slate-900 hover:bg-slate-800 border border-amber-400/50 text-amber-300 text-xs font-bold py-2 rounded-xl">Smart Notes</button>
+          </div>
         </div>
       `).join("");
     }
-    renderDept("Deen");
 
-    btnDeen.onclick = () => {
-      btnDeen.className = "tab-active px-5 py-2 rounded-lg text-sm transition";
-      btnDunya.className = "px-5 py-2 rounded-lg text-sm text-slate-300 hover:text-white transition";
-      renderDept("Deen");
-    };
-    btnDunya.onclick = () => {
-      btnDunya.className = "tab-active px-5 py-2 rounded-lg text-sm transition";
-      btnDeen.className = "px-5 py-2 rounded-lg text-sm text-slate-300 hover:text-white transition";
-      renderDept("Dunya");
+    window.openBoardModal = (cls, idx, mode) => {
+      const board = document.getElementById("pakBoardSelect").value;
+      const item = pakSubjectsData[cls][idx];
+      const content = `
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+          <p class="text-xs text-emerald-400 font-bold uppercase">Syllabus Coverage (${board})</p>
+          <p>${item.ch}</p>
+        </div>
+        <div class="bg-emerald-950/40 p-4 rounded-xl border border-emerald-700/50 space-y-1">
+          <p class="text-xs text-amber-400 font-bold uppercase">${mode === 'lecture' ? 'Core Video/Text Lecture Summary' : 'Board Exam Smart Study Notes'}</p>
+          <p>${mode === 'lecture' ? item.lecture : item.notes}</p>
+        </div>
+      `;
+      openUniversalModal(`${cls} Class • ${board}`, item.sub, "Textbook, Lecture & Smart Exam Guide", content);
     };
 
-    // 2. DIGITAL LIBRARY (SEARCH, ADD BOOK, BOOKMARK, MODAL)
-    const defaultBooks = [
-      { id: 1, title: "Ar-Raheeq Al-Makhtum (The Sealed Nectar)", author: "Safi-ur-Rahman al-Mubarakpuri", category: "Deen", subject: "Seerah", summary: "Award-winning complete biography of Prophet Muhammad ﷺ covering pre-Islamic Arabia, Makkan struggles, Hijrah, and the Madinan state.", saved: true },
-      { id: 2, title: "Al-Kitab al-Mukhtasar fi Hisab al-Jabr", author: "Muhammad ibn Musa al-Khwarizmi", category: "Dunya", subject: "Mathematics", summary: "Foundational treatise that introduced Algebra to the world, solving linear and quadratic equations systematically.", saved: false },
-      { id: 3, title: "Ihya Ulum al-Din (Revival of Religious Sciences)", author: "Imam Al-Ghazali", category: "Deen", subject: "Spirituality & Ethics", summary: "Masterpiece uniting Islamic jurisprudence, purification of the heart, sincerity, and daily worship etiquette.", saved: false },
-      { id: 4, title: "A Brief History of Time", author: "Stephen Hawking", category: "Dunya", subject: "Cosmology & Physics", summary: "Explores the Big Bang, black holes, space-time curvature, and the fundamental laws governing our universe.", saved: true },
-      { id: 5, title: "Al-Qanun fi al-Tibb (The Canon of Medicine)", author: "Ibn Sina (Avicenna)", category: "Dunya", subject: "Medical Science", summary: "Encyclopedia of medicine used in universities worldwide for centuries, introducing clinical trials and pharmacology.", saved: false },
-      { id: 6, title: "Tafsir Ibn Kathir (Abridged Study Guide)", author: "Imam Hafiz Ibn Kathir", category: "Deen", subject: "Quran Tafsir", summary: "Classical commentary explaining Quranic verses using other verses, authentic Hadith, and sayings of the Sahabah.", saved: false }
+    document.getElementById("pakBoardSelect").onchange = renderPakBoards;
+    document.getElementById("pakClassSelect").onchange = renderPakBoards;
+    renderPakBoards();
+
+    // 2. HIGHER EDUCATION HUB (BA, BS, MPHIL & PHD — EVERY FIELD)
+    const higherEduCourses = [
+      { deg: "BS (4-Year)", field: "Computer Science & AI", title: "BS Computer Science / BS Artificial Intelligence", courses: "Sem 1–8: Programming Fundamentals, OOP, Data Structures & Algorithms, Operating Systems, Database Systems, Machine Learning, Cloud Computing & Final Year Project.", research: "Focus: Python, C++, Neural Networks, Distributed Systems & Cybersecurity." },
+      { deg: "BS (4-Year)", field: "Medical & Allied Health", title: "MBBS / Pharm-D / BS Nursing / DPT", courses: "Human Anatomy, Physiology, Biochemistry, Pharmacology, Pathology, Forensic Medicine, Clinical Surgery & Internal Medicine.", research: "Focus: Clinical diagnostics, Molecular Genetics & Evidence-Based Medicine." },
+      { deg: "BS (4-Year)", field: "Engineering & Technology", title: "BS Electrical / Mechanical / Civil / Software Engineering", courses: "Linear Circuit Analysis, Thermodynamics, Fluid Mechanics, Structural Engineering, Control Systems, Power Electronics & CAD.", research: "Focus: Renewable Energy, Robotics, Smart Grids & Embedded Systems." },
+      { deg: "BA / ADP", field: "Arts, Humanities & Law", title: "BA / ADP / LLB (5-Year) / BS English", courses: "English Literature, Linguistics, Pakistan Studies, Political Science, Sociology, Constitutional Law, Islamic Jurisprudence & Journalism.", research: "Focus: Critical Theory, International Relations, Legal Drafting & Public Policy." },
+      { deg: "BS (4-Year)", field: "Business, Commerce & Islamic Banking", title: "BBA / BS Accounting & Finance / BS Islamic Banking", courses: "Financial Accounting, Microeconomics, Macroeconomics, Corporate Finance, Marketing Management, Auditing & Takaful/Islamic Finance.", research: "Focus: Fintech, Sharia-Compliant Sukuk Markets & Entrepreneurship." },
+      { deg: "BS (4-Year)", field: "Islamic Studies & Arabic", title: "BS Islamic Studies & Arabic (Shahadat-ul-Alamiyah Equivalent)", courses: "Uloom-ul-Quran, Usool-e-Hadith, Comparative Religions, Islamic History, Fiqh-ul-Mu'amalat, Classical Arabic Nahw & Sarf.", research: "Focus: Contemporary Islamic Issues, Manuscript Editing & Interfaith Dialogue." },
+      { deg: "MPhil / MS", field: "Postgraduate Research (All Sciences)", title: "MPhil / MS in Sciences, IT, Management & Humanities", courses: "Semester 1–2 Coursework (24 Credit Hours): Advanced Research Methodology, Quantitative/Qualitative Data Analysis, Specialized Seminars + Semester 3–4 Thesis (6–12 Credit Hours).", research: "Includes: Synopsis Writing, HEC Plagiarism Guidelines, SPSS/Python Data Modeling & Journal Publication." },
+      { deg: "MPhil / MS", field: "MPhil Islamic Studies & Arabic", title: "MPhil / PhD Uloom-e-Islamia & Hadith Research", courses: "Takhreej-ul-Hadith (Hadith Authentication), Ilm-ur-Rijal (Biographical Evaluation of Narrators), Advanced Tafsir Methodologies & Maqasid-ash-Shariah.", research: "Focus: Tahqiq of Classical Manuscripts (Makhtutat) & Modern Jurisprudential Research." },
+      { deg: "BA / ADP", field: "Associate Degree in Science & Commerce", title: "ADS / ADC (BSc & BCom 2-Year Programs)", courses: "Botany, Zoology, Chemistry, Physics, Pure & Applied Mathematics, Business Statistics, Income Tax Law & Cost Accounting.", research: "Direct pathway into 5th Semester of BS (4-Year) Programs across all universities." }
     ];
 
-    let books = JSON.parse(localStorage.getItem("kanzBooks")) || defaultBooks;
-    let currentBookFilter = "All";
-
-    function renderBooks() {
-      const query = document.getElementById("bookSearchInput").value.toLowerCase();
-      const filtered = books.filter(b => {
-        const matchesSearch = b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query) || b.subject.toLowerCase().includes(query);
-        if (currentBookFilter === "Saved") return matchesSearch && b.saved;
-        if (currentBookFilter !== "All") return matchesSearch && b.category === currentBookFilter;
-        return matchesSearch;
-      });
-
-      const grid = document.getElementById("booksGrid");
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p class="text-slate-400 text-sm col-span-3 text-center py-8">No matching books found. Try adding one using "+ Add New Book"!</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(b => `
+    let selectedDeg = "All";
+    function renderHigherEdu() {
+      const list = selectedDeg === "All" ? higherEduCourses : higherEduCourses.filter(c => c.deg === selectedDeg);
+      document.getElementById("higherEduGrid").innerHTML = list.map((c, idx) => `
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
           <div>
             <div class="flex justify-between items-center mb-2">
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded ${b.category === 'Deen' ? 'bg-emerald-950 text-emerald-300' : 'bg-blue-950 text-blue-300'}">${b.category} • ${b.subject}</span>
-              <button onclick="toggleBookmark(${b.id})" class="text-lg ${b.saved ? 'text-amber-400' : 'text-slate-600 hover:text-amber-400'}" title="Bookmark">★</button>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300">${c.deg}</span>
+              <span class="text-[11px] text-amber-400 font-semibold">${c.field}</span>
             </div>
-            <h4 class="text-base font-bold text-white">${b.title}</h4>
-            <p class="text-xs text-slate-400 mt-0.5">By ${b.author}</p>
-            <p class="text-xs text-slate-300 mt-3 line-clamp-2">${b.summary}</p>
+            <h4 class="text-base font-bold text-white">${c.title}</h4>
+            <p class="text-xs text-slate-300 mt-2 line-clamp-3">${c.courses}</p>
           </div>
-          <button onclick="openBookModal(${b.id})" class="w-full bg-slate-900 hover:bg-emerald-900/60 border border-slate-700 text-amber-300 text-xs font-bold py-2 rounded-xl transition">
-            Read Key Summary →
+          <button onclick="openEduModal(${higherEduCourses.indexOf(c)})" class="w-full bg-slate-900 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 text-amber-300 text-xs font-bold py-2 rounded-xl transition">
+            View Complete Syllabus & Research Outline →
           </button>
         </div>
       `).join("");
     }
 
-    window.toggleBookmark = (id) => {
-      books = books.map(b => b.id === id ? { ...b, saved: !b.saved } : b);
-      localStorage.setItem("kanzBooks", JSON.stringify(books));
-      renderBooks();
+    window.openEduModal = (idx) => {
+      const c = higherEduCourses[idx];
+      openUniversalModal(`${c.deg} • ${c.field}`, c.title, "HEC Complete Curriculum & Research Guide", `
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1">
+          <p class="text-xs text-amber-400 font-bold uppercase">Core Courses & Semester Structure</p>
+          <p>${c.courses}</p>
+        </div>
+        <div class="bg-emerald-950/40 p-4 rounded-xl border border-emerald-700/50 space-y-1">
+          <p class="text-xs text-emerald-400 font-bold uppercase">Research, Labs & Thesis Scope</p>
+          <p>${c.research}</p>
+        </div>
+      `);
     };
 
-    window.openBookModal = (id) => {
-      const book = books.find(b => b.id === id);
-      if (!book) return;
-      document.getElementById("modalBadge").textContent = `${book.category} • ${book.subject}`;
-      document.getElementById("modalTitle").textContent = book.title;
-      document.getElementById("modalAuthor").textContent = `Author: ${book.author}`;
-      document.getElementById("modalSummary").textContent = book.summary;
-      document.getElementById("bookModal").classList.remove("hidden");
-    };
-    document.getElementById("closeModalBtn").onclick = () => document.getElementById("bookModal").classList.add("hidden");
-
-    document.getElementById("toggleAddBookBtn").onclick = () => {
-      document.getElementById("addBookForm").classList.toggle("hidden");
-    };
-
-    document.getElementById("saveBookBtn").onclick = () => {
-      const title = document.getElementById("newBookTitle").value.trim();
-      const author = document.getElementById("newBookAuthor").value.trim();
-      const category = document.getElementById("newBookCategory").value;
-      const subject = document.getElementById("newBookSubject").value.trim() || "General";
-      const summary = document.getElementById("newBookSummary").value.trim() || "Added by student to Kanz-ul-Uloom Library.";
-      if (!title || !author) return alert("Please enter both Book Title and Author!");
-      books.unshift({ id: Date.now(), title, author, category, subject, summary, saved: true });
-      localStorage.setItem("kanzBooks", JSON.stringify(books));
-      document.getElementById("newBookTitle").value = "";
-      document.getElementById("newBookAuthor").value = "";
-      document.getElementById("newBookSubject").value = "";
-      document.getElementById("newBookSummary").value = "";
-      document.getElementById("addBookForm").classList.add("hidden");
-      renderBooks();
-    };
-
-    document.getElementById("bookSearchInput").addEventListener("input", renderBooks);
-    document.querySelectorAll(".book-filter-btn").forEach(btn => {
+    document.querySelectorAll(".deg-filter-btn").forEach(btn => {
       btn.onclick = () => {
-        document.querySelectorAll(".book-filter-btn").forEach(b => b.className = "book-filter-btn bg-slate-900 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold");
-        btn.className = "book-filter-btn tab-active px-4 py-2 rounded-xl text-xs font-bold";
-        currentBookFilter = btn.dataset.filter;
-        renderBooks();
+        document.querySelectorAll(".deg-filter-btn").forEach(b => b.className = "deg-filter-btn bg-slate-900 text-slate-300 px-4 py-2 rounded-xl text-xs font-bold");
+        btn.className = "deg-filter-btn tab-active px-4 py-2 rounded-xl text-xs font-bold";
+        selectedDeg = btn.dataset.deg;
+        renderHigherEdu();
       };
     });
-    renderBooks();
+    renderHigherEdu();
 
-    // 3. QURAN & SCIENCE BRIDGE
-    const scienceData = [
+    // 3. AUTHENTIC DEENI ULOOM & HADITH WITH FULL SANAD & HAWALA
+    const authenticHadiths = [
       {
-        ayah: "وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ",
-        ref: "Surah Adh-Dhariyat (51:47)",
-        quranText: "And the heaven We constructed with strength, and indeed, We are [its] expander.",
-        scienceText: "In 1929, Edwin Hubble proved through redshift observations that galaxies are moving away from each other and the universe is continuously expanding."
+        topic: "Niyyah",
+        title: "1. Daromad A'maal Ka Niyyat Par Hai (Hadith-e-Niyyah)",
+        arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ",
+        urdu: "Tamam a'maal ka daromad niyyaton par hai aur har shakhs ke liye wahi hai jiski usne niyyat ki. Pas jiski hijrat dunya hasil karne ya kisi aurat se nikah karne ke liye ho, toh uski hijrat usi cheez ki taraf shumar hogi jiski taraf usne hijrat ki.",
+        sanad: "Imam Muhammad bin Ismail al-Bukhari ← Al-Humaydi (Abdullah bin al-Zubayr) ← Sufyan bin Uyaynah ← Yahya bin Sa'id al-Ansari ← Muhammad bin Ibrahim al-Taymi ← Alqamah bin Waqqas al-Laythi ← Ameer-ul-Mu'mineen Sayyiduna Umar bin al-Khattab (RadiAllahu Anhu) ← Rasoolullah ﷺ.",
+        hawala: "Sahih al-Bukhari, Kitab Bad' al-Wahy, Hadith #1 (Muttafaqun Alayh — Sahih Muslim #1907) | Darja: Sahih Mutawatir bil-Ma'na"
       },
       {
-        ayah: "مَرَجَ الْبَحْرَيْنِ يَلْتَقِيَانِ ۝ بَيْنَهُمَا بَرْزَخٌ لَّا يَبْغِيَانِ",
-        ref: "Surah Ar-Rahman (55:19–20)",
-        quranText: "He released the two seas, meeting [side by side]; Between them is a barrier [so] neither of them transgresses.",
-        scienceText: "Modern oceanography discovered that where two seas meet (e.g., Atlantic & Mediterranean), differences in salinity, density, and temperature create a natural barrier (pycnocline)."
+        topic: "Ilm",
+        title: "2. Ilm Hasil Karne Wale Ke Liye Jannat Ka Rasta Aasan",
+        arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
+        urdu: "Jo shakhs kisi aise raste par chalta hai jismein woh ilm talash karta hai, toh Allah Ta'ala uske liye Jannat ka rasta aasan farma deta hai.",
+        sanad: "Imam Muslim bin al-Hajjaj ← Yahya bin Yahya al-Tamimi & Abu Bakr bin Abi Shaybah ← Abu Mu'awiyah ← Al-A'mash (Sulayman bin Mihran) ← Abu Salih (Dhakwan) ← Sayyiduna Abu Hurayrah (RadiAllahu Anhu) ← Rasoolullah ﷺ.",
+        hawala: "Sahih Muslim, Kitab adh-Dhikr wad-Du'a, Hadith #2699 (Sunan Abi Dawud #3641, Jami' at-Tirmidhi #2646) | Darja: Sahih"
       },
       {
-        ayah: "وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ",
-        ref: "Surah Al-Anbiya (21:30)",
-        quranText: "And We made from water every living thing. Then will they not believe?",
-        scienceText: "Modern cellular biology confirms that cytoplasm—the fundamental substance of every living cell—is composed of roughly 70% to 80% water."
+        topic: "Quran",
+        title: "3. Tum Mein Se Behtareen Woh Hai Jo Quran Seekhe Aur Sikhaye",
+        arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+        urdu: "Tum mein se sab se behtareen shakhs woh hai jo Quran Majeed seekhe aur doosron ko sikhaye.",
+        sanad: "Imam Muhammad bin Ismail al-Bukhari ← Hajjaj bin Minhal ← Shu'bah bin al-Hajjaj ← Alqamah bin Marthad ← Sa'd bin Ubaydah ← Abu Abdur-Rahman as-Sulami ← Sayyiduna Uthman bin Affan (RadiAllahu Anhu) ← Rasoolullah ﷺ.",
+        hawala: "Sahih al-Bukhari, Kitab Fada'il al-Quran, Hadith #5027 | Darja: Sahih"
       },
       {
-        ayah: "وَأَنزَلْنَا الْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ وَمَنَافِعُ لِلنَّاسِ",
-        ref: "Surah Al-Hadid (57:25)",
-        quranText: "And We sent down iron, wherein is great military might and benefits for the people.",
-        scienceText: "Astrophysics proves that iron cannot be formed inside our solar system; it is forged only in massive supernova explosions and arrived on Earth via meteorites."
+        topic: "Akhlaq",
+        title: "4. Deen Khair-Khwahi (Sincerity) Ka Naam Hai",
+        arabic: "الدِّينُ النَّصِيحَةُ، قُلْنَا: لِمَنْ؟ قَالَ: لِلَّهِ وَلِكِتَابِهِ وَلِرَسُولِهِ وَلِأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ",
+        urdu: "Rasoolullah ﷺ ne farmaya: 'Deen khair-khwahi ka naam hai.' Hum ne arz kiya: 'Kis ke liye?' Aap ﷺ ne farmaya: 'Allah ke liye, Uski Kitab (Quran) ke liye, Uske Rasool ﷺ ke liye, Musalmanon ke hukmaranon aur aam Musalmanon ke liye.'",
+        sanad: "Imam Muslim bin al-Hajjaj ← Muhammad bin Abbad al-Makki ← Sufyan bin Uyaynah ← Suhayl bin Abi Salih ← Ata bin Yazid al-Laythi ← Sayyiduna Tamim ad-Dari (RadiAllahu Anhu) ← Rasoolullah ﷺ.",
+        hawala: "Sahih Muslim, Kitab al-Iman, Hadith #55 | Darja: Sahih"
       }
     ];
 
-    function renderScienceBridge(idx) {
-      const item = scienceData[idx];
-      document.getElementById("scienceBridgeContent").innerHTML = `
-        <div class="bg-emerald-950/50 border border-emerald-700/50 rounded-2xl p-5 space-y-2">
-          <span class="text-xs font-bold text-amber-400 uppercase">Quranic Revelation (${item.ref})</span>
-          <p class="arabic-font text-2xl text-white text-right leading-loose" dir="rtl">${item.ayah}</p>
-          <p class="text-sm text-emerald-200 italic">"${item.quranText}"</p>
+    function renderHadiths() {
+      const topic = document.getElementById("hadithTopicFilter").value;
+      const list = topic === "All" ? authenticHadiths : authenticHadiths.filter(h => h.topic === topic);
+      document.getElementById("hadithSanadGrid").innerHTML = list.map(h => `
+        <div class="bg-slate-950/90 border border-emerald-700/50 rounded-2xl p-6 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h4 class="text-lg font-bold text-amber-400">${h.title}</h4>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300">Ba-Sanad & Ba-Hawala</span>
+          </div>
+          <p class="arabic-font text-2xl text-white text-right leading-loose bg-emerald-950/30 p-4 rounded-xl border border-emerald-800/40" dir="rtl">${h.arabic}</p>
+          <p class="text-sm text-slate-200"><strong class="text-emerald-400">Tarjuma:</strong> ${h.urdu}</p>
+          <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1.5 text-xs">
+            <p class="text-amber-300"><strong>Mukammal Sanad (Chain of Narrators):</strong> <span class="text-slate-300">${h.sanad}</span></p>
+            <p class="text-emerald-400"><strong>Asli Kitab & Hawala:</strong> <span class="text-white font-semibold">${h.hawala}</span></p>
+          </div>
         </div>
-        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-2 flex flex-col justify-center">
-          <span class="text-xs font-bold text-blue-400 uppercase">Modern Scientific Discovery</span>
-          <p class="text-sm text-slate-200 leading-relaxed">${item.scienceText}</p>
-        </div>
-      `;
+      `).join("");
     }
-    renderScienceBridge(0);
-    document.getElementById("scienceTopicSelect").onchange = (e) => renderScienceBridge(e.target.value);
+    document.getElementById("hadithTopicFilter").onchange = renderHadiths;
+    renderHadiths();
 
-    // 4. 3D FLIP FLASHCARDS
-    const flashcards = [
-      { tag: "Deen • Quran", q: "Which Surah is known as 'Qalb-ul-Quran' (Heart of the Quran)?", a: "Surah Ya-Sin (Chapter 36)" },
-      { tag: "Dunya • Science", q: "What is the speed of light in a vacuum?", a: "Approximately 299,792 km/s (3 × 10⁸ m/s)" },
-      { tag: "Deen • History", q: "Who founded the world's oldest continuously operating university (Al-Qarawiyyin)?", a: "Fatima al-Fihri in 859 CE (Fez, Morocco)" },
-      { tag: "Dunya • Computer", q: "What does CPU stand for and what is its main role?", a: "Central Processing Unit — executes program instructions & arithmetic." }
+    // 4. GLOBAL CURRICULUM & WORLD BOOKS (DUNYA KE MAMALIK)
+    const defaultGlobalBooks = [
+      { id: 1, title: "Cambridge O & A Level Physics / Mathematics", author: "Cambridge University Press", region: "UK & USA", country: "United Kingdom", field: "International High School", summary: "Globally benchmarked curriculum studied in UK, Pakistan, Singapore & 160+ countries focusing on analytical problem-solving." },
+      { id: 2, title: "MIT OpenCourseWare: Introduction to Algorithms (CLRS)", author: "Cormen, Leiserson, Rivest, Stein", region: "UK & USA", country: "United States (MIT)", field: "BS / MS Computer Science", summary: "The gold-standard computer science textbook used at MIT, Stanford, and top engineering universities worldwide." },
+      { id: 3, title: "Al-Muwatta & Al-Bidaya wan-Nihaya", author: "Imam Malik / Ibn Kathir", region: "Saudi & Egypt", country: "Saudi Arabia & Egypt", field: "Islamic Jurisprudence & History", summary: "Core classical works studied at Islamic University of Madinah and Al-Azhar University Cairo." },
+      { id: 4, title: "Feynman Lectures on Physics (Vol 1–3)", author: "Richard P. Feynman (Caltech)", region: "UK & USA", country: "United States (Caltech)", field: "BS / MPhil Physics", summary: "Legendary university lectures covering mechanics, radiation, electromagnetism, and quantum behavior." },
+      { id: 5, title: "PTB & National Book Foundation Curriculum (9th–12th)", author: "Punjab & Federal Textbook Boards", region: "Pakistan", country: "Pakistan", field: "Matric & Intermediate", summary: "Official textbooks for all BISE Boards and FBISE across Science, Arts, Commerce, and ICS groups." },
+      { id: 6, title: "Engineering Mechanics & Robotics (German & Japanese Standards)", author: "Hibbeler / Tokyo Tech Press", region: "Europe & Asia", country: "Germany & Japan", field: "Mechanical & Mechatronics", summary: "Precision engineering, industrial automation, and thermodynamics curriculum taught in German TU9 and Japanese universities." },
+      { id: 7, title: "Muqaddimah (An Introduction to History & Sociology)", author: "Ibn Khaldun", region: "Europe & Asia", country: "Tunisia / Turkey / Global", field: "World History & Economics", summary: "Foundational work of historiography, sociology, and macroeconomics studied in Istanbul, Oxford, and Harvard." },
+      { id: 8, title: "Robbins & Cotran Pathologic Basis of Disease", author: "Kumar, Abbas, Aster", region: "UK & USA", country: "USA / Global Medical", field: "MBBS / Medical Sciences", summary: "Primary pathology textbook used by medical students in Pakistan (UHS/KMU), UK, and USMLE preparation." },
+      { id: 9, title: "Tafsir al-Jalalayn & Duroos al-Lughah al-Arabiyyah", author: "Jalal ad-Din al-Mahalli & Dr. V. Abdur Rahim", region: "Saudi & Egypt", country: "Saudi Arabia & Egypt", field: "Quranic Arabic & Tafsir", summary: "World-renowned curriculum for mastering classical Arabic grammar and direct Quran comprehension." }
     ];
 
+    let globalBooks = JSON.parse(localStorage.getItem("kanzGlobalBooksV3")) || defaultGlobalBooks;
+    let currentCountryFilter = "All";
+
+    function renderGlobalBooks() {
+      const q = document.getElementById("bookSearchInput").value.toLowerCase();
+      const filtered = globalBooks.filter(b => {
+        const matchText = b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.country.toLowerCase().includes(q) || b.field.toLowerCase().includes(q);
+        if (currentCountryFilter === "All") return matchText;
+        return matchText && b.region === currentCountryFilter;
+      });
+
+      document.getElementById("globalBooksGrid").innerHTML = filtered.map(b => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded bg-blue-950 text-blue-300">${b.country}</span>
+              <span class="text-[11px] text-amber-400 font-semibold">${b.field}</span>
+            </div>
+            <h4 class="text-base font-bold text-white">${b.title}</h4>
+            <p class="text-xs text-slate-400 mt-0.5">By ${b.author}</p>
+            <p class="text-xs text-slate-300 mt-2.5 line-clamp-2">${b.summary}</p>
+          </div>
+          <button onclick="openUniversalModal('${b.country} • ${b.field}', '${b.title.replace(/'/g, "\\'")}', 'Author: ${b.author.replace(/'/g, "\\'")}', '<p>${b.summary.replace(/'/g, "\\'")}</p>')" class="w-full bg-slate-900 hover:bg-emerald-900/60 border border-slate-700 text-amber-300 text-xs font-bold py-2 rounded-xl transition">
+            Open Book Overview →
+          </button>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("toggleAddBookBtn").onclick = () => document.getElementById("addBookForm").classList.toggle("hidden");
+    document.getElementById("saveBookBtn").onclick = () => {
+      const title = document.getElementById("newBookTitle").value.trim();
+      const author = document.getElementById("newBookAuthor").value.trim();
+      const country = document.getElementById("newBookCountry").value.trim() || "Global";
+      const field = document.getElementById("newBookField").value.trim() || "Academic";
+      const summary = document.getElementById("newBookSummary").value.trim() || "Added to Kanz-ul-Uloom World Library.";
+      if (!title || !author) return alert("Please enter Book Title and Author!");
+      globalBooks.unshift({ id: Date.now(), title, author, region: "All", country, field, summary });
+      localStorage.setItem("kanzGlobalBooksV3", JSON.stringify(globalBooks));
+      document.getElementById("addBookForm").classList.add("hidden");
+      currentCountryFilter = "All";
+      renderGlobalBooks();
+    };
+
+    document.getElementById("bookSearchInput").addEventListener("input", renderGlobalBooks);
+    document.querySelectorAll(".country-filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".country-filter-btn").forEach(b => b.className = "country-filter-btn bg-slate-900 text-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold");
+        btn.className = "country-filter-btn tab-active px-3.5 py-2 rounded-xl text-xs font-bold";
+        currentCountryFilter = btn.dataset.country;
+        renderGlobalBooks();
+      };
+    });
+    renderGlobalBooks();
+
+    // 5. SMART STUDY GENERATOR & 3D FLASHCARDS
+    const smartPlans = {
+      "Matric / Inter Board Exams": "<strong>Smart Board Exam Strategy (9th–12th):</strong><br>1. <b>Fajr to 7:30 AM:</b> Memorize difficult definitions, Physics/Math formulas & Quranic verses (peak brain retention).<br>2. <b>Afternoon (2 Pomodoros):</b> Solve 5-Year Past Papers of your BISE/Federal Board.<br>3. <b>Night Review (20 mins):</b> Active Recall without opening the book + Spaced Repetition on Day 1, Day 3, and Day 7.",
+      "BS / University Semester": "<strong>Smart BS Semester Strategy:</strong><br>1. <b>Concept Mapping:</b> Summarize every lecture into 1-page mind maps.<br>2. <b>Lab & Practical Focus:</b> Implement coding/lab assignments the same day.<br>3. <b>GPA Booster:</b> Attempt past midterm/final papers & group peer-teaching.",
+      "MPhil / MS Thesis & Research": "<strong>Smart MPhil / MS Research Strategy:</strong><br>1. <b>Literature Matrix:</b> Read 2 HEC/Scopus research papers daily and log methodology, gap & findings.<br>2. <b>Data & Writing Block:</b> Write 500 words daily using Pomodoro 25m blocks.<br>3. <b>Citation Hygiene:</b> Organize references via Zotero/Mendeley from Day 1.",
+      "Dars-e-Nizami / Hadith & Tafsir": "<strong>Smart Deeni Uloom Strategy:</strong><br>1. <b>Hifz & Matan:</b> Memorize Arabic Hadith Matan & Quranic Ayahs after Fajr.<br>2. <b>Takrar (Peer Revision):</b> Revise Nahw, Sarf, and Fiqh rulings with a study partner after Asr.<br>3. <b>Takhreej Practice:</b> Verify Sanad & Rijal of at least 3 Ahadith weekly."
+    };
+    document.getElementById("generateSmartPlanBtn").onclick = () => {
+      const lvl = document.getElementById("smartLevelSelect").value;
+      document.getElementById("smartStudyOutput").innerHTML = smartPlans[lvl];
+    };
+
+    const flashcards = [
+      { tag: "Hadith Sanad", q: "Sahih Bukhari ki pehli Hadith 'Innamal A'malu bin-Niyyat' ke Sahabi rawi kaun hain?", a: "Sayyiduna Umar bin al-Khattab (RadiAllahu Anhu) — Sahih al-Bukhari #1" },
+      { tag: "Pak Boards (9th)", q: "Vernier Callipers ka minimum least count kitna hota hai?", a: "0.01 cm (ya 0.1 mm)" },
+      { tag: "BS Computer Science", q: "Binary Search ki Time Complexity kya hoti hai?", a: "O(log n)" },
+      { tag: "World History", q: "Mashhoor kitab 'Al-Muqaddimah' kis Muslim historian ne likhi?", a: "Ibn Khaldun (1377 CE)" }
+    ];
     document.getElementById("flashcardsGrid").innerHTML = flashcards.map(fc => `
       <div class="flip-card" onclick="this.classList.toggle('flipped')">
         <div class="flip-inner">
@@ -450,43 +587,51 @@
       </div>
     `).join("");
 
-    // 5. MOCK EXAM SIMULATOR + CERTIFICATE
+    // 6. TIMED EXAM SIMULATOR
     const quizBank = [
-      { cat: "deen", q: "In which Hijri year was Fasting (Sawm) in Ramadan made obligatory?", options: ["1 AH", "2 AH", "5 AH", "8 AH"], ans: 1, exp: "Fasting in Ramadan was prescribed in Sha'ban, 2 AH." },
-      { cat: "dunya", q: "Which Muslim scholar is known as the 'Father of Optics' for his book Kitab al-Manazir?", options: ["Ibn Khaldun", "Ibn al-Haytham", "Al-Biruni", "Jabir ibn Hayyan"], ans: 1, exp: "Ibn al-Haytham (Alhazen) revolutionized optics and the scientific method." },
-      { cat: "deen", q: "How many Surahs are in the Holy Quran?", options: ["110", "112", "114", "120"], ans: 2, exp: "There are 114 Surahs in the Holy Quran." },
-      { cat: "dunya", q: "Which planet in our Solar System has the highest number of confirmed moons?", options: ["Jupiter", "Saturn", "Uranus", "Neptune"], ans: 1, exp: "Saturn leads with over 140 confirmed moons." },
-      { cat: "dunya", q: "Which data structure operates on the LIFO (Last In, First Out) principle?", options: ["Queue", "Stack", "Array", "Linked List"], ans: 1, exp: "A Stack processes the most recently added element first (LIFO)." },
-      { cat: "deen", q: "Which companion was titled 'Saifullah' (The Sword of Allah)?", options: ["Khalid ibn al-Walid (RA)", "Umar ibn al-Khattab (RA)", "Ali ibn Abi Talib (RA)", "Sa'd ibn Abi Waqqas (RA)"], ans: 0, exp: "Prophet Muhammad ﷺ gave Khalid ibn al-Walid (RA) the title Saifullah." }
+      { cat: "deen", q: "Sahih Muslim Hadith #2699 ke mutabiq jo ilm talash karne ke raste par chalta hai Allah uske liye kya aasan karta hai?", options: ["Rizq ka darwaza", "Jannat ka rasta", "Safar ki mushkilat", "Dunya ki hukumat"], ans: 1, exp: "Sahih Muslim #2699 (Rawi: Abu Hurayrah RA) — Allah uske liye Jannat ka rasta aasan farma deta hai." },
+      { cat: "dunya", q: "Pakistan mein 1973 ka Aeen (Constitution) kis tareekh ko nafiz hua?", options: ["23 March 1956", "8 June 1962", "14 August 1973", "12 October 1999"], ans: 2, exp: "1973 ka Constitution 14 August 1973 ko nafiz hua." },
+      { cat: "deen", q: "'Khairukum man ta'allamal Qurana wa allamahu' kis Sahabi se marwi hai?", options: ["Abu Bakr Siddiq (RA)", "Uthman bin Affan (RA)", "Ali bin Abi Talib (RA)", "Abdullah bin Mas'ud (RA)"], ans: 1, exp: "Sahih al-Bukhari #5027 — Rawi: Sayyiduna Uthman bin Affan (RA)." },
+      { cat: "dunya", q: "Newton's Second Law of Motion ki equation kya hai?", options: ["F = mv", "F = ma", "E = mc²", "P = VI"], ans: 1, exp: "Force equals mass times acceleration (F = ma)." }
     ];
 
-    let activeQuestions = [], qIndex = 0, score = 0;
+    let activeQuestions = [], qIndex = 0, score = 0, examSeconds = 180, examClockInterval = null;
+    function finishExam() {
+      clearInterval(examClockInterval); examClockInterval = null;
+      document.getElementById("examClockBadge").classList.add("hidden");
+      const studentName = document.getElementById("studentNameInput").value.trim() || "Distinguished Scholar";
+      const pct = Math.round((score / activeQuestions.length) * 100);
+      document.getElementById("quizArea").innerHTML = `
+        <div class="royal-gradient border-2 border-amber-400 rounded-2xl p-6 text-center space-y-3">
+          <p class="text-xs uppercase tracking-widest text-amber-400 font-bold">Kanz-ul-Uloom Official Certificate</p>
+          <h4 class="text-2xl font-extrabold text-white">${studentName}</h4>
+          <p class="text-sm text-slate-200">Has successfully passed the Timed Assessment with a score of</p>
+          <p class="text-4xl font-extrabold text-emerald-400">${score} / ${activeQuestions.length} (${pct}%)</p>
+          <button onclick="document.getElementById('startQuizBtn').click()" class="bg-amber-500 text-slate-950 font-bold px-5 py-2 rounded-xl text-xs mt-2">Retake Exam</button>
+        </div>
+      `;
+    }
 
     document.getElementById("startQuizBtn").onclick = () => {
       const cat = document.getElementById("quizCategorySelect").value;
       activeQuestions = cat === "all" ? [...quizBank] : quizBank.filter(q => q.cat === cat);
-      qIndex = 0;
-      score = 0;
+      qIndex = 0; score = 0; examSeconds = 180;
+      const clockBadge = document.getElementById("examClockBadge");
+      clockBadge.classList.remove("hidden");
+      clearInterval(examClockInterval);
+      examClockInterval = setInterval(() => {
+        examSeconds--;
+        const m = String(Math.floor(examSeconds / 60)).padStart(2, "0");
+        const s = String(examSeconds % 60).padStart(2, "0");
+        clockBadge.textContent = `⏱ ${m}:${s}`;
+        if (examSeconds <= 0) finishExam();
+      }, 1000);
       renderQuestion();
     };
 
     function renderQuestion() {
       const area = document.getElementById("quizArea");
-      if (qIndex >= activeQuestions.length) {
-        const studentName = document.getElementById("studentNameInput").value.trim() || "Distinguished Scholar";
-        const pct = Math.round((score / activeQuestions.length) * 100);
-        area.innerHTML = `
-          <div class="royal-gradient border-2 border-amber-400 rounded-2xl p-6 text-center space-y-3">
-            <p class="text-xs uppercase tracking-widest text-amber-400 font-bold">Kanz-ul-Uloom Official Certificate</p>
-            <h4 class="text-2xl font-extrabold text-white">${studentName}</h4>
-            <p class="text-sm text-slate-200">Has successfully completed the Deen & Dunya Assessment with a score of</p>
-            <p class="text-4xl font-extrabold text-emerald-400">${score} / ${activeQuestions.length} (${pct}%)</p>
-            <button onclick="document.getElementById('startQuizBtn').click()" class="bg-amber-500 text-slate-950 font-bold px-5 py-2 rounded-xl text-xs mt-2">Retake Exam</button>
-          </div>
-        `;
-        return;
-      }
-
+      if (qIndex >= activeQuestions.length) return finishExam();
       const item = activeQuestions[qIndex];
       area.innerHTML = `
         <div class="space-y-4">
@@ -520,42 +665,6 @@
         fb.innerHTML = `<strong>Incorrect.</strong> Correct answer: <strong>${item.options[item.ans]}</strong>. ${item.exp}`;
       }
       setTimeout(() => { qIndex++; renderQuestion(); }, 1600);
-    };
-
-    // 6. STUDY POMODORO TIMER, NOTES VAULT, TASBIH & ZAKAT
-    let studySec = 1500, timerInterval = null;
-    document.getElementById("startTimerBtn").onclick = () => {
-      if (timerInterval) return;
-      timerInterval = setInterval(() => {
-        if (studySec > 0) studySec--;
-        const m = String(Math.floor(studySec / 60)).padStart(2, "0");
-        const s = String(studySec % 60).padStart(2, "0");
-        document.getElementById("studyTimerDisplay").textContent = `${m}:${s}`;
-      }, 1000);
-    };
-    document.getElementById("resetTimerBtn").onclick = () => {
-      clearInterval(timerInterval); timerInterval = null; studySec = 1500;
-      document.getElementById("studyTimerDisplay").textContent = "25:00";
-    };
-
-    const notesArea = document.getElementById("studyNotesArea");
-    notesArea.value = localStorage.getItem("kanzNotes") || "";
-    document.getElementById("saveNotesBtn").onclick = () => {
-      localStorage.setItem("kanzNotes", notesArea.value);
-      alert("Study Notes Saved!");
-    };
-
-    let tCount = 0;
-    document.getElementById("tasbihTapBtn").onclick = () => {
-      tCount++; document.getElementById("tasbihCounter").textContent = tCount;
-    };
-    document.getElementById("tasbihResetBtn").onclick = () => {
-      tCount = 0; document.getElementById("tasbihCounter").textContent = 0;
-    };
-
-    document.getElementById("quickZakatBtn").onclick = () => {
-      const w = parseFloat(document.getElementById("quickWealthInput").value) || 0;
-      document.getElementById("quickZakatOutput").textContent = `Payable Zakat (2.5%): PKR ${(w * 0.025).toLocaleString()}`;
     };
   </script>
 </body>
