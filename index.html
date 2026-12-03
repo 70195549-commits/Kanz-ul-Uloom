@@ -3,1217 +3,854 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KANZ-UL-ULOOM | Royal Digital Sanctuary of Knowledge</title>
+  <title>KANZ-UL-ULOOM | Global Digital Sanctuary</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-primary: #041613;
-      --bg-secondary: #08231e;
-      --bg-card: rgba(11, 41, 35, 0.72);
-      --bg-card-hover: rgba(16, 56, 48, 0.9);
-      --border-subtle: rgba(212, 175, 55, 0.22);
-      --border-strong: rgba(212, 175, 55, 0.55);
+      --bg-primary: #02100d;
+      --bg-secondary: #061e19;
+      --bg-card: rgba(9, 34, 29, 0.75);
+      --bg-card-hover: rgba(14, 49, 42, 0.95);
+      --border-subtle: rgba(212, 175, 55, 0.2);
+      --border-strong: rgba(212, 175, 55, 0.65);
       --gold: #d4af37;
-      --gold-light: #f3d98b;
+      --gold-light: #f5df96;
       --emerald-accent: #10b981;
-      --text-main: #f3f6f4;
-      --text-muted: #9eb5ae;
-      --shadow-card: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
-      --drawer-bg: #061c18;
+      --text-main: #f2f6f4;
+      --text-muted: #93aba4;
+      --shadow-card: 0 10px 26px -10px rgba(0, 0, 0, 0.75);
+      --drawer-bg: #041612;
     }
 
     [data-theme="parchment"] {
-      --bg-primary: #f6f1e7;
-      --bg-secondary: #ede5d5;
-      --bg-card: rgba(255, 252, 245, 0.92);
+      --bg-primary: #f5efe4;
+      --bg-secondary: #ebe2d1;
+      --bg-card: rgba(255, 252, 246, 0.92);
       --bg-card-hover: #ffffff;
-      --border-subtle: rgba(146, 111, 34, 0.25);
-      --border-strong: rgba(146, 111, 34, 0.6);
-      --gold: #9a7018;
-      --gold-light: #78540b;
+      --border-subtle: rgba(154, 114, 28, 0.22);
+      --border-strong: rgba(154, 114, 28, 0.6);
+      --gold: #9a721c;
+      --gold-light: #78540c;
       --emerald-accent: #047857;
-      --text-main: #1c2421;
-      --text-muted: #52635c;
-      --shadow-card: 0 12px 30px -10px rgba(68, 52, 22, 0.14);
-      --drawer-bg: #fbf8f1;
+      --text-main: #182320;
+      --text-muted: #556661;
+      --shadow-card: 0 8px 20px -8px rgba(45, 35, 15, 0.12);
+      --drawer-bg: #faf6ee;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top right, var(--bg-secondary), var(--bg-primary) 65%);
+      background: radial-gradient(circle at 50% -10%, var(--bg-secondary) 0%, var(--bg-primary) 75%);
       color: var(--text-main);
-      min-height: 100vh;
-      transition: background 0.35s ease, color 0.35s ease;
-      padding-bottom: 85px;
+      height: 100vh;
+      max-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
-    .arabic { font-family: 'Amiri', serif; direction: rtl; }
-    .royal-font { font-family: 'Cinzel', serif; }
+    @media (max-width: 900px) {
+      body { height: auto; max-height: none; overflow-y: auto; }
+    }
 
-    /* Top Minimal Header */
+    /* SLEEK COMPACT HEADER */
     header {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(16px);
-      background: rgba(4, 22, 19, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 22px;
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 5%;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      background: rgba(2, 16, 13, 0.8);
+      backdrop-filter: blur(12px);
+      gap: 8px;
       flex-wrap: wrap;
     }
-    [data-theme="parchment"] header { background: rgba(246, 241, 231, 0.88); }
+    [data-theme="parchment"] header { background: rgba(245, 239, 228, 0.9); }
 
-    .brand { display: flex; align-items: center; gap: 0.85rem; cursor: pointer; }
-    .brand-emblem {
-      width: 42px; height: 42px; border-radius: 12px;
+    .brand { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .brand-seal {
+      width: 32px; height: 32px; border-radius: 8px;
       border: 1px solid var(--gold);
       display: grid; place-items: center;
-      font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold);
+      font-family: 'Amiri', serif; font-size: 1.15rem; color: var(--gold);
       background: rgba(212, 175, 55, 0.08);
     }
-    .brand-title h1 { font-size: 1.15rem; letter-spacing: 1.5px; color: var(--gold); }
-    .brand-meta { font-size: 0.72rem; color: var(--text-muted); display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
-    .prayer-pill {
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--emerald-accent);
-      padding: 2px 8px; border-radius: 99px; font-weight: 600;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+    .brand-title h1 {
+      font-family: 'Cinzel', serif; font-size: 0.96rem; letter-spacing: 1.5px;
+      color: var(--gold-light); line-height: 1.1;
+    }
+    .brand-title span { font-size: 0.66rem; color: var(--text-muted); display: block; }
+
+    .top-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-btn {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      color: var(--text-main); padding: 4px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .pill-btn:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-1px); }
+    .pill-btn.gold-pill { border-color: var(--border-strong); color: var(--gold-light); }
+
+    /* MAIN ZERO-SCROLL STAGE */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 22px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 11px;
     }
 
-    .nav-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
-    .btn-ghost {
+    /* SLIM COMMAND BAR */
+    .command-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 0.5rem 0.85rem;
-      border-radius: 10px;
-      font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
-      transition: all 0.2s ease;
-    }
-    .btn-ghost:hover { border-color: var(--gold); transform: translateY(-1px); }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #b89024);
-      color: #071915; border: none;
-      padding: 0.52rem 0.95rem; border-radius: 10px;
-      font-size: 0.82rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      transition: all 0.2s ease;
-    }
-    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    /* Container */
-    .container { max-width: 1180px; margin: 0 auto; padding: 1.6rem 5%; }
-
-    /* Compact Qalam-e-Fikr Strip + Global Search */
-    .top-sanctuary-bar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 1.1rem 1.4rem;
-      margin-bottom: 1.8rem;
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.2rem; align-items: center;
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr 1fr;
+      align-items: center;
+      gap: 12px;
       box-shadow: var(--shadow-card);
     }
-    @media (max-width: 820px) { .top-sanctuary-bar { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .command-bar { grid-template-columns: 1fr; } }
 
-    .hikmah-box { display: flex; flex-direction: column; gap: 0.35rem; }
-    .hikmah-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold); font-weight: 700; }
-    .hikmah-text { font-size: 0.92rem; line-height: 1.5; color: var(--text-main); }
-    .hikmah-actions { display: flex; gap: 0.6rem; margin-top: 0.25rem; }
-    .mini-link { font-size: 0.74rem; color: var(--gold); background: none; border: none; cursor: pointer; text-decoration: underline; }
+    .wisdom-line { font-size: 0.78rem; line-height: 1.3; }
+    .wisdom-line .ar { font-family: 'Amiri', serif; font-size: 0.98rem; color: var(--gold-light); margin-right: 6px; }
+    .mini-links { display: flex; gap: 8px; margin-top: 2px; font-size: 0.68rem; }
+    .text-link { color: var(--gold); cursor: pointer; background: none; border: none; font: inherit; text-decoration: underline; }
 
-    .search-box { position: relative; }
-    .search-box input {
-      width: 100%; padding: 0.78rem 1rem 0.78rem 2.5rem;
-      border-radius: 12px; border: 1px solid var(--border-subtle);
-      background: var(--bg-primary); color: var(--text-main);
-      font-size: 0.88rem; outline: none; transition: border 0.2s;
+    .wotd-compact {
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      padding: 0 12px;
+      font-size: 0.74rem;
     }
-    .search-box input:focus { border-color: var(--gold); }
-    .search-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 0.95rem; }
+    @media (max-width: 900px) { .wotd-compact { border: none; padding: 0; } }
+    .wotd-compact strong { color: var(--gold-light); display: block; font-size: 0.78rem; }
+    .wotd-compact span { color: var(--text-muted); font-size: 0.68rem; }
 
-    /* Breadcrumb Bar */
-    .breadcrumb-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 1.3rem; flex-wrap: wrap; gap: 0.8rem;
+    .search-wrap { position: relative; }
+    .search-wrap input {
+      width: 100%; padding: 7px 12px 7px 30px;
+      border-radius: 8px; border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.28); color: var(--text-main);
+      font-size: 0.76rem; outline: none;
     }
-    .crumbs { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; font-size: 0.85rem; }
-    .crumb-item { color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
-    .crumb-item:hover, .crumb-active { color: var(--gold); font-weight: 600; }
+    [data-theme="parchment"] .search-wrap input { background: rgba(255, 255, 255, 0.85); }
+    .search-wrap input:focus { border-color: var(--gold); }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.75rem; color: var(--gold); }
 
-    /* 3 Main Pillars & Folder Grid */
+    /* MICRO STATUS LINE */
+    .micro-status {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.7rem; color: var(--text-muted); padding: 0 4px;
+    }
+    .micro-status strong { color: var(--gold-light); }
+
+    /* COMPACT 2x3 JEWEL-BOX GRID */
     .pillars-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
+    @media (max-width: 900px) { .pillars-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .pillars-grid { grid-template-columns: 1fr; } }
+
     .pillar-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 1.8rem 1.5rem;
+      border-radius: 13px;
+      padding: 13px 15px;
       cursor: pointer;
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative; overflow: hidden;
+      transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 136px;
       box-shadow: var(--shadow-card);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem;
+      position: relative;
+    }
+    .pillar-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.08), transparent 60%);
+      opacity: 0; transition: 0.22s; pointer-events: none;
     }
     .pillar-card:hover {
-      border-color: var(--gold);
       background: var(--bg-card-hover);
-      transform: translateY(-4px);
+      border-color: var(--gold);
+      transform: translateY(-2px);
     }
-    .pillar-top { display: flex; justify-content: space-between; align-items: flex-start; }
-    .pillar-badge {
-      font-size: 0.7rem; letter-spacing: 1.2px; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 8px;
-      background: rgba(212, 175, 55, 0.12); color: var(--gold); font-weight: 700;
-    }
-    .pillar-arabic { font-size: 1.65rem; color: var(--gold); line-height: 1; }
-    .pillar-card h2 { font-size: 1.35rem; margin: 0.45rem 0 0.35rem; color: var(--text-main); }
-    .pillar-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; }
-    .pillar-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 0.9rem; border-top: 1px solid var(--border-subtle);
-      font-size: 0.8rem; color: var(--gold); font-weight: 600;
-    }
+    .pillar-card:hover::after { opacity: 1; }
 
-    /* Folder List Items (Nested Layers) */
-    .folder-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .card-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.6rem; letter-spacing: 1.1px; text-transform: uppercase;
+      color: var(--gold); font-weight: 700;
     }
-    .folder-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 1.15rem 1.2rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+    .card-arabic {
+      font-family: 'Amiri', serif; font-size: 1.08rem; color: var(--gold-light); line-height: 1;
     }
-    .folder-item:hover { border-color: var(--gold); background: var(--bg-card-hover); transform: translateX(3px); }
-    .folder-info h3 { font-size: 0.98rem; margin-bottom: 0.25rem; }
-    .folder-info span { font-size: 0.76rem; color: var(--text-muted); }
-    .folder-icon {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: rgba(212, 175, 55, 0.12); color: var(--gold);
-      display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
+    .pillar-card h2 {
+      font-size: 0.94rem; font-weight: 700; margin: 5px 0 3px; color: var(--text-main);
     }
-
-    /* Deep Content View (Subject / Hadith Reader) */
-    .reader-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 1.6rem;
-      box-shadow: var(--shadow-card);
+    .pillar-card p {
+      font-size: 0.74rem; color: var(--text-muted); line-height: 1.38;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .reader-header {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
-      flex-wrap: wrap; padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 1.2rem;
-    }
-    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
-    .tab-btn {
-      padding: 0.5rem 1rem; border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: transparent; color: var(--text-muted);
-      font-size: 0.82rem; font-weight: 600; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--gold); color: #061814; border-color: var(--gold); }
-
-    /* Ilm-e-Rabita Bridge Box */
-    .rabita-box {
-      margin-top: 1.3rem;
-      padding: 1rem 1.2rem;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.08);
-      border-left: 3px solid var(--emerald-accent);
-    }
-    .rabita-box h4 { font-size: 0.82rem; color: var(--emerald-accent); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.8px; }
-    .rabita-box p { font-size: 0.85rem; color: var(--text-main); line-height: 1.55; }
-
-    /* Visual Sanad Tree */
-    .hadith-matan {
-      font-size: 1.65rem; line-height: 2.1; text-align: right;
-      padding: 1.2rem; border-radius: 14px;
-      background: rgba(212, 175, 55, 0.06);
-      border: 1px solid var(--border-subtle);
-      color: var(--gold-light); margin-bottom: 1rem;
-    }
-    .sanad-tree {
-      margin-top: 1.2rem; padding: 1rem 1.2rem;
-      border-radius: 14px; background: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-    }
-    .sanad-node {
-      position: relative; padding-left: 1.4rem; padding-bottom: 0.65rem;
-      border-left: 2px solid var(--gold); font-size: 0.83rem; color: var(--text-muted);
-    }
-    .sanad-node::before {
-      content: ''; position: absolute; left: -5px; top: 4px;
-      width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
-    }
-    .sanad-node:last-child { border-left-color: transparent; padding-bottom: 0; color: var(--gold); font-weight: 700; }
-
-    /* Split Screen Research Pad */
-    .split-layout { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
-    .split-layout.active-split { grid-template-columns: 1.15fr 0.85fr; }
-    @media (max-width: 900px) { .split-layout.active-split { grid-template-columns: 1fr; } }
-    .scratchpad {
-      background: var(--bg-card); border: 1px solid var(--border-strong);
-      border-radius: 18px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.75rem;
-    }
-    .scratchpad textarea {
-      width: 100%; min-height: 240px; background: var(--bg-primary);
-      color: var(--text-main); border: 1px solid var(--border-subtle);
-      border-radius: 12px; padding: 0.9rem; font-family: inherit; font-size: 0.86rem; resize: vertical;
-    }
-
-    /* Slide-Over Drawers (Audio, Lab, Vault) */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px); z-index: 60; display: none; justify-content: flex-end;
-    }
-    .drawer-backdrop.open { display: flex; }
-    .drawer-panel {
-      width: 100%; max-width: 440px; height: 100%;
-      background: var(--drawer-bg); border-left: 1px solid var(--border-strong);
-      padding: 1.4rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1.1rem;
-    }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.8rem; }
-    .control-group { display: flex; flex-direction: column; gap: 0.45rem; }
-    .control-group label { font-size: 0.78rem; color: var(--gold); font-weight: 600; }
-    select, .drawer-input {
-      padding: 0.65rem 0.8rem; border-radius: 10px;
-      border: 1px solid var(--border-subtle); background: var(--bg-primary);
-      color: var(--text-main); font-size: 0.85rem; width: 100%;
-    }
-    .surah-list { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem; }
-    .surah-row {
-      padding: 0.6rem 0.85rem; border-radius: 10px;
-      border: 1px solid var(--border-subtle); background: var(--bg-card);
+    .card-foot {
+      margin-top: 9px; padding-top: 7px;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
       display: flex; justify-content: space-between; align-items: center;
-      cursor: pointer; font-size: 0.84rem;
+      font-size: 0.68rem;
     }
-    .surah-row:hover, .surah-row.playing { border-color: var(--gold); background: rgba(212, 175, 55, 0.14); }
+    .card-foot .meta { color: var(--text-muted); }
+    .card-foot .enter { color: var(--gold-light); font-weight: 600; }
 
-    /* Floating Mini Audio Bar */
-    .mini-player {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-      width: 92%; max-width: 720px; z-index: 50;
-      background: var(--drawer-bg); border: 1px solid var(--border-strong);
-      border-radius: 16px; padding: 0.65rem 1.1rem;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    /* NESTED EXPLORER VIEW */
+    #explorer-view { display: none; flex-direction: column; gap: 12px; max-height: 82vh; overflow-y: auto; padding-right: 4px; }
+    .explorer-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      background: var(--bg-card); padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border-subtle);
     }
-    .mini-player audio { height: 32px; max-width: 280px; }
-    @media (max-width: 640px) { .mini-player { flex-direction: column; padding: 0.6rem; } .mini-player audio { width: 100%; max-width: 100%; } }
+    .breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; flex-wrap: wrap; }
+    .crumb { color: var(--gold-light); cursor: pointer; font-weight: 600; }
+    .crumb:hover { text-decoration: underline; }
+
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 11px; }
+    .sub-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px;
+      padding: 13px 15px; cursor: pointer; transition: 0.2s;
+    }
+    .sub-card:hover { border-color: var(--gold); background: var(--bg-card-hover); }
+    .sub-card h3 { font-size: 0.88rem; color: var(--gold-light); margin-bottom: 4px; }
+    .sub-card p { font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* READER BOX */
+    .reader-box {
+      background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 13px;
+      padding: 16px 18px; line-height: 1.6; font-size: 0.84rem;
+    }
+    .reader-box h2 { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.08rem; margin-bottom: 8px; }
+    .arabic-block {
+      font-family: 'Amiri', serif; font-size: 1.4rem; text-align: right; direction: rtl;
+      background: rgba(0,0,0,0.24); padding: 11px 15px; border-radius: 10px;
+      border-right: 3px solid var(--gold); margin: 10px 0; color: var(--gold-light);
+    }
+    .sanad-tree { margin-top: 10px; padding-left: 14px; border-left: 2px dashed var(--gold); }
+    .sanad-node { position: relative; padding: 4px 0 4px 10px; font-size: 0.78rem; }
+    .sanad-node::before { content: "◆"; position: absolute; left: -20px; color: var(--gold); font-size: 0.68rem; }
+
+    /* CHECKLIST & PROMPTS */
+    .progress-wrap { background: rgba(0,0,0,0.35); height: 6px; border-radius: 99px; overflow: hidden; margin: 8px 0 12px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--emerald-accent), var(--gold)); width: 0%; transition: width 0.3s; }
+    .check-item {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px; font-size: 0.8rem;
+      background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 6px; cursor: pointer;
+    }
+    .check-item input { accent-color: var(--gold); width: 14px; height: 14px; }
+    .prompt-card {
+      background: rgba(0,0,0,0.26); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+    }
+    .prompt-card code { display: block; font-size: 0.78rem; color: var(--text-main); margin: 5px 0; white-space: pre-wrap; }
+
+    /* QUIZ & CERTIFICATE */
+    .quiz-opt {
+      display: block; width: 100%; text-align: left; padding: 8px 12px; margin: 5px 0;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle);
+      border-radius: 8px; color: var(--text-main); cursor: pointer; font-size: 0.8rem;
+    }
+    .quiz-opt:hover { border-color: var(--gold); }
+    .cert-frame {
+      border: 3px double var(--gold); padding: 20px; border-radius: 14px; text-align: center;
+      background: radial-gradient(circle, rgba(212,175,55,0.12), transparent); margin-top: 12px;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.74);
+      z-index: 60; place-items: center; padding: 14px;
+    }
+    .modal-box {
+      background: var(--drawer-bg); border: 1px solid var(--gold); border-radius: 14px;
+      max-width: 520px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 16px 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; font-size: 0.92rem; }
+    .close-btn { background: none; border: none; color: var(--gold-light); font-size: 1.1rem; cursor: pointer; }
+    .flashcard {
+      border: 1px solid var(--gold); border-radius: 12px; padding: 22px 16px; text-align: center;
+      background: var(--bg-card); cursor: pointer; min-height: 125px; display: grid; place-items: center; margin: 10px 0;
+    }
+
+    /* FLOATING AUDIO BAR */
+    .audio-bar {
+      display: none; position: fixed; bottom: 10px; right: 14px; z-index: 50;
+      background: var(--drawer-bg); border: 1px solid var(--gold); border-radius: 999px;
+      padding: 6px 13px; align-items: center; gap: 8px; box-shadow: var(--shadow-card); font-size: 0.72rem;
+    }
   </style>
 </head>
 <body>
 
-  <!-- TOP MINIMAL HEADER -->
-  <header>
-    <div class="brand" onclick="goHome()">
-      <div class="brand-emblem">ك</div>
-      <div class="brand-title">
-        <h1 class="royal-font">KANZ-UL-ULOOM</h1>
-        <div class="brand-meta">
-          <span id="hijriDate">Jumada II 1448 AH</span>
-          <span>•</span>
-          <span class="prayer-pill" id="prayerCountdown">Next Prayer: Loading...</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="nav-actions">
-      <button class="btn-ghost" onclick="openDrawer('audioDrawer')">🎧 Sawt-ul-Hikmah (114 Surahs)</button>
-      <button class="btn-ghost" onclick="openDrawer('labDrawer')">⏱️ Al-Khawarizmi Lab</button>
-      <button class="btn-ghost" onclick="openDrawer('vaultDrawer')">🔖 Bayt-ul-Hikmah (<span id="vaultCount">0</span>)</button>
-      <button class="btn-ghost" onclick="toggleTheme()" title="Switch Emerald / Parchment Mode">🌓</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- QALAM-E-FIKR & GLOBAL SEARCH -->
-    <section class="top-sanctuary-bar">
-      <div class="hikmah-box">
-        <span class="hikmah-label">Qalam-e-Fikr • Daily Wisdom</span>
-        <div class="hikmah-text" id="hikmahText">"طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ" — Seeking knowledge is an obligation upon every Muslim.</div>
-        <div class="hikmah-actions">
-          <button class="mini-link" onclick="nextHikmah()">Next Wisdom ↻</button>
-          <button class="mini-link" onclick="copyHikmah()">Copy Card 📋</button>
-        </div>
-      </div>
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="globalSearch" placeholder="Search any Board subject, BS degree, Hadith, or World Book..." oninput="handleSearch(this.value)" />
-      </div>
-    </section>
-
-    <!-- BREADCRUMB & SPLIT VIEW CONTROLS -->
-    <div class="breadcrumb-bar" id="navControlBar" style="display:none;">
-      <div class="crumbs" id="breadcrumbs"></div>
-      <div style="display:flex; gap:0.5rem;">
-        <button class="btn-ghost" id="splitToggleBtn" onclick="toggleSplitPad()">📝 Split Research Pad</button>
-        <button class="btn-gold" onclick="goHome()">← Home Sanctuaries</button>
-      </div>
-    </div>
-
-    <!-- DYNAMIC WORKSPACE (SPLIT CAPABLE) -->
-    <div class="split-layout" id="workspaceLayout">
-      <div id="appView"></div>
-
-      <!-- SIDE-BY-SIDE SCRATCHPAD -->
-      <aside class="scratchpad" id="researchPad" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="color:var(--gold); font-size:0.9rem;">📝 Mubahasa Research Pad</strong>
-          <button class="btn-gold" onclick="downloadNotes()">Download .TXT</button>
-        </div>
-        <textarea id="padTextarea" placeholder="Write your lecture notes, Hadith reflections, or thesis outline while reading on the left..."></textarea>
-        <span style="font-size:0.72rem; color:var(--text-muted);">Auto-saved locally in your browser.</span>
-      </aside>
-    </div>
-  </main>
-
-  <!-- AUDIO DRAWER: SAWT-UL-HIKMAH -->
-  <div class="drawer-backdrop" id="audioDrawer" onclick="closeDrawerOnBg(event, 'audioDrawer')">
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <h3 style="color:var(--gold);">🎧 Sawt-ul-Hikmah Studio</h3>
-        <button class="btn-ghost" onclick="closeDrawer('audioDrawer')">✕</button>
-      </div>
-
-      <div class="control-group">
-        <label>Select Reciter (Qari)</label>
-        <select id="qariSelect" onchange="changeQari()">
-          <option value="https://server8.mp3quran.net/afs/">Sheikh Mishary Rashid Alafasy</option>
-          <option value="https://server11.mp3quran.net/sds/">Sheikh Abdul Rahman Al-Sudais</option>
-          <option value="https://server7.mp3quran.net/s_gmd/">Sheikh Saad Al-Ghamdi</option>
-          <option value="https://server12.mp3quran.net/maher/">Sheikh Maher Al-Muaiqly</option>
-        </select>
-      </div>
-
-      <div class="control-group">
-        <label>Study Focus & Peaceful Ambience (No Music)</label>
-        <select onchange="playAmbience(this.value, this.options[this.selectedIndex].text)">
-          <option value="">-- Choose Focus Track --</option>
-          <option value="https://www.soundjay.com/nature/rain-01.mp3">🌧️ Soft Rain for Deep Concentration</option>
-          <option value="https://www.soundjay.com/nature/wind-howl-01.mp3">🍃 Calm Breeze & Study White Noise</option>
-          <option value="https://server8.mp3quran.net/afs/055.mp3">🕌 Surah Ar-Rahman (Peaceful Recitation)</option>
-          <option value="https://server8.mp3quran.net/afs/067.mp3">🌙 Surah Al-Mulk (Night Reflection)</option>
-        </select>
-      </div>
-
-      <div class="control-group">
-        <label>Complete Holy Quran (All 114 Surahs)</label>
-        <input type="text" class="drawer-input" placeholder="Filter Surah by name or number..." oninput="renderSurahList(this.value)" />
-        <div class="surah-list" id="surahList"></div>
-      </div>
+<header>
+  <div class="brand" onclick="goHome()">
+    <div class="brand-seal">ك</div>
+    <div class="brand-title">
+      <h1>KANZ-UL-ULOOM</h1>
+      <span>Global Digital Sanctuary of Knowledge</span>
     </div>
   </div>
 
-  <!-- LAB DRAWER: AL-KHAWARIZMI STUDY & EXAM LAB -->
-  <div class="drawer-backdrop" id="labDrawer" onclick="closeDrawerOnBg(event, 'labDrawer')">
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <h3 style="color:var(--gold);">⏱️ Al-Khawarizmi Lab</h3>
-        <button class="btn-ghost" onclick="closeDrawer('labDrawer')">✕</button>
-      </div>
+  <div class="top-tools">
+    <button class="pill-btn gold-pill" onclick="openModal('moodModal')">💚 Mood Ayah</button>
+    <button class="pill-btn" onclick="openModal('flashModal')">🗂️ Flashcards</button>
+    <button class="pill-btn" onclick="openModal('citeModal')">📑 Citation</button>
+    <button class="pill-btn" onclick="openModal('soundModal')">🎧 Quran Audio</button>
+    <button class="pill-btn" onclick="openModal('astroModal')">✨ Astrolabe</button>
+    <button class="pill-btn" onclick="toggleTheme()" title="Switch Theme">🌓</button>
+  </div>
+</header>
 
-      <div class="reader-card" style="text-align:center;">
-        <span class="pillar-badge">Pomodoro Deep Focus</span>
-        <div id="timerDisplay" style="font-size:2.6rem; font-weight:700; color:var(--gold); margin:0.8rem 0;">25:00</div>
-        <div style="display:flex; gap:0.5rem; justify-content:center;">
-          <button class="btn-gold" onclick="startTimer()">Start</button>
-          <button class="btn-ghost" onclick="pauseTimer()">Pause</button>
-          <button class="btn-ghost" onclick="resetTimer()">Reset</button>
-        </div>
+<main>
+  <!-- SLIM COMMAND BAR -->
+  <section class="command-bar">
+    <div>
+      <div class="wisdom-line" id="wisdom-text">
+        <span class="ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span> Seeking knowledge is an obligation upon every Muslim.
       </div>
-
-      <div class="reader-card">
-        <span class="pillar-badge">Quick Timed Self-Assessment</span>
-        <p id="quizQ" style="margin:0.8rem 0; font-size:0.9rem; font-weight:600;"></p>
-        <div id="quizOptions" style="display:flex; flex-direction:column; gap:0.45rem;"></div>
-        <p id="quizFeedback" style="margin-top:0.6rem; font-size:0.82rem; color:var(--emerald-accent);"></p>
-        <button class="btn-ghost" style="margin-top:0.7rem; width:100%;" onclick="nextQuiz()">Next Question →</button>
+      <div class="mini-links">
+        <button class="text-link" onclick="nextWisdom()">Next Wisdom ↻</button>
+        <button class="text-link" onclick="createQuoteCard()">Copy Quote Card 📋</button>
       </div>
     </div>
-  </div>
 
-  <!-- VAULT DRAWER: BAYT-UL-HIKMAH -->
-  <div class="drawer-backdrop" id="vaultDrawer" onclick="closeDrawerOnBg(event, 'vaultDrawer')">
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <h3 style="color:var(--gold);">🔖 Bayt-ul-Hikmah (My Vault)</h3>
-        <button class="btn-ghost" onclick="closeDrawer('vaultDrawer')">✕</button>
-      </div>
-      <p style="font-size:0.82rem; color:var(--text-muted);">Your bookmarked chapters, research syllabi, and saved Ahadith appear here.</p>
-      <div id="vaultItems" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+    <div class="wotd-compact">
+      <strong>الإتقان • Al-Itqan (Excellence)</strong>
+      <span>Root: ت-ق-ن | Urdu: مہارت اور کمالِ حسن</span>
     </div>
-  </div>
 
-  <!-- FLOATING PERSISTENT AUDIO BAR -->
-  <div class="mini-player">
-    <div style="display:flex; flex-direction:column;">
-      <span style="font-size:0.68rem; color:var(--gold); text-transform:uppercase; letter-spacing:1px;">Now Streaming</span>
-      <strong id="nowPlayingTitle" style="font-size:0.84rem;">001. Surah Al-Fatihah — Mishary Alafasy</strong>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Search Boards, Hadith, Skills, Kids..." oninput="handleSearch(this.value)" />
     </div>
-    <audio id="mainAudio" controls preload="none" src="https://server8.mp3quran.net/afs/001.mp3"></audio>
+  </section>
+
+  <!-- MICRO STATUS LINE -->
+  <div class="micro-status">
+    <div>🎓 Scholar Rank: <strong>Talib-ul-Ilm</strong> • Global Edition v5.0</div>
+    <div>📖 Last Visited: <strong id="lastReadLabel">Sanctuary Home</strong></div>
   </div>
 
-  <script>
-    // 1. DATA ARCHITECTURE (NESTED FILE-WITHIN-FILE)
-    const DATA = {
-      pillars: [
+  <!-- COMPACT 2x3 PILLAR GRID -->
+  <section id="home-view" class="pillars-grid"></section>
+
+  <!-- NESTED FOLDER EXPLORER -->
+  <section id="explorer-view">
+    <div class="explorer-header">
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+      <button class="pill-btn gold-pill" onclick="goHome()">← Home</button>
+    </div>
+    <div id="explorer-content"></div>
+  </section>
+</main>
+
+<!-- FLOATING AUDIO BAR -->
+<div class="audio-bar" id="audioBar">
+  <span id="audioLabel">🎧 Surah Al-Fatihah</span>
+  <button class="pill-btn" onclick="togglePlayAudio()" id="playPauseBtn">Pause</button>
+  <button class="close-btn" onclick="stopAudio()">✕</button>
+</div>
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box" id="modalBody"></div>
+</div>
+
+<script>
+  const PILLARS = [
+    {
+      id: 'academics',
+      icon: '🎓',
+      badge: 'Academic & Research',
+      arabic: 'آفاق العلم',
+      title: 'Academics & Universities',
+      desc: 'Boards (Grades 9–12), BS, MS & PhD degrees, and Islamic history of science.',
+      meta: 'Grades 9 to PhD',
+      subfolders: [
         {
-          id: 'al-afaq',
-          badge: 'Academic & Research',
-          arabic: 'آفاق العلم',
-          title: 'Al-Afaq: Boards & Higher Academia',
-          desc: 'Structured curriculum from Pakistani Boards (9th–12th) to HEC-recognized BS, MPhil & PhD research syllabi.',
-          meta: '2 Sub-Sanctuaries • Boards & Universities'
-        },
-        {
-          id: 'al-mizan',
-          badge: 'Sacred Sciences',
-          arabic: 'میزان العلم',
-          title: 'Al-Mizan: Sacred Sciences & Sanad',
-          desc: 'Authentic Ahadith with complete visual Sanad (chain of narrators), Tafsir-ul-Quran, and Usool-ul-Fiqh.',
-          meta: '4 Classical Vaults • Ba-Sanad & Ba-Hawala'
-        },
-        {
-          id: 'maktaba',
-          badge: 'Global Library',
-          arabic: 'مکتبۃ العالم',
-          title: 'Maktaba-tul-Aalam: World Curriculum',
-          desc: 'Curated international textbooks, classics, and scientific treatises from USA, UK, Saudi Arabia, Japan & Pakistan.',
-          meta: '5 Regional Archives • Global Classics'
-        }
-      ],
-      afaqCategories: [
-        { id: 'boards', title: 'Pakistani Boards (9th – 12th)', sub: 'Punjab, Federal (FBISE), KPK, Sindh & Balochistan' },
-        { id: 'university', title: 'Higher Academia (BS / MPhil / PhD)', sub: 'Computing, Medical, Engineering, Law & Islamic Studies' }
-      ],
-      boardsList: [
-        { id: 'punjab', title: 'Punjab Boards (All BISE)', sub: 'Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan' },
-        { id: 'federal', title: 'Federal Board (FBISE)', sub: 'Islamabad & Overseas National Curriculum' },
-        { id: 'kpk', title: 'KPK Boards (BISE)', sub: 'Peshawar, Abbottabad, Swat, Mardan' },
-        { id: 'sindh', title: 'Sindh & Balochistan Boards', sub: 'Karachi, Hyderabad, Sukkur, Quetta' }
-      ],
-      classesList: ['9th Class (Matric Part-I)', '10th Class (Matric Part-II)', '11th Class (Inter Part-I)', '12th Class (Inter Part-II)'],
-      boardSubjects: [
-        {
-          id: 'phys', title: 'Physics', chapters: '9–10 Chapters • Mechanics, Optics, Electromagnetism & Modern Physics',
-          book: 'Official Textbook PDF & Chapter-wise SLO Breakdown covering numericals, derivations, and conceptual questions.',
-          lecture: 'Structured Concept Lectures: Kinematics, Wave Motion, Electrostatics, and Semiconductor Physics.',
-          notes: 'High-Yield Board Smart Notes + Past 5-Year Pairing Scheme & Short Questions Bank.',
-          rabita: 'Ibn al-Haytham (965–1040 CE) laid the experimental foundation of modern Optics in his seven-volume "Kitab al-Manazir" (Book of Optics).'
-        },
-        {
-          id: 'math', title: 'Mathematics', chapters: '13–17 Chapters • Algebra, Trigonometry, Calculus & Analytical Geometry',
-          book: 'Complete Exercise Solutions, Theorems with Proofs, and Formula Compendium.',
-          lecture: 'Step-by-Step Problem Solving: Quadratic Equations, Matrices, Differentiation & Integration.',
-          notes: 'Quick Revision Formula Sheets + Most Repeated Board Theorems & MCQs.',
-          rabita: 'Muhammad ibn Musa al-Khwarizmi introduced systematic linear and quadratic equations in "Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabalah".'
-        },
-        {
-          id: 'chem', title: 'Chemistry', chapters: '8–16 Chapters • Physical, Organic & Inorganic Chemistry',
-          book: 'Complete Chemical Reactions, Periodic Trends, Stoichiometry & Industrial Processes.',
-          lecture: 'Visual Mechanisms: Chemical Bonding, Equilibrium, Hydrocarbons & Electrochemistry.',
-          notes: 'Named Reactions Flash-Sheet + Board Practical & Viva Voce Guide.',
-          rabita: 'Jabir ibn Hayyan pioneered experimental alchemy, distillation, crystallization, and the isolation of mineral acids.'
-        },
-        {
-          id: 'bio', title: 'Biology / Computer Science', chapters: 'Core Life Sciences or C / Python Programming & Databases',
-          book: 'Detailed Anatomical Diagrams / Full Source Code Examples & Logic Gates.',
-          lecture: 'Cell Biology, Genetics & Homeostasis / Data Structures, Loops & SQL Queries.',
-          notes: 'Labeled Diagram Booklet / Algorithm Cheat-Sheet & Output Prediction Drills.',
-          rabita: 'Ibn al-Nafis first accurately described pulmonary blood circulation in the 13th century, centuries before modern anatomy.'
-        }
-      ],
-      universityPrograms: [
-        {
-          id: 'bscs', title: 'BS Computer Science & Artificial Intelligence', sub: 'Semesters 1–8 • HEC NCEAC Curriculum',
-          book: 'Core Textbooks: Cormen (Algorithms), Silberschatz (OS), Tanenbaum (Networks), Russell & Norvig (AI).',
-          lecture: 'Track Modules: Programming Fundamentals, OOP, DSA, DBMS, Machine Learning, Cloud & DevOps.',
-          notes: 'Semester Outlines, Final Year Project (FYP) Architecture Templates & Research Paper Reading Guide.',
-          rabita: 'The word "Algorithm" itself derives from Al-Khwarizmi, and Banu Musa brothers designed early programmable automata in 9th-century Baghdad.'
-        },
-        {
-          id: 'medical', title: 'MBBS / Pharm-D / DPT / Allied Health', sub: 'Pre-Clinical & Clinical Modules',
-          book: 'Standard References: Gray’s Anatomy, Guyton Physiology, Lippincott Biochemistry & Katzung Pharmacology.',
-          lecture: 'System-wise Clinical Modules: Cardiovascular, Neuroanatomy, Pathology & Therapeutics.',
-          notes: 'High-Yield Clinical Vignettes, Drug Classification Tables & OSCE Preparation Checklists.',
-          rabita: 'Ibn Sina’s "Al-Qanun fi al-Tibb" (The Canon of Medicine) served as the primary medical encyclopedia across universities for over 600 years.'
-        },
-        {
-          id: 'islamic-mphil', title: 'BS / MPhil / PhD Uloom-e-Islamia & Hadith Research', sub: 'HEC Recognized Postgraduate Research',
-          book: 'Classical Usul: Muqaddimah Ibn al-Salah, Al-Itqan fi Ulum al-Quran, Al-Muwafaqat by Al-Shatibi.',
-          lecture: 'Research Seminars: Takhreej-ul-Hadith, Ilm-ur-Rijal, Comparative Fiqh & Maqasid-ash-Shariah.',
-          notes: 'Thesis Synopsis Framework, Arabic Manuscript Verification & Digital Hadith Indexing Methods.',
-          rabita: 'The Science of Isnad (chain verification) developed by Muhaddithun is humanity’s earliest rigorous peer-review and source-authentication methodology.'
-        },
-        {
-          id: 'eng-biz', title: 'BS Engineering / BBA / Law (LLB)', sub: 'PEC, NBEAC & PBC Aligned Outlines',
-          book: 'Core Texts: Hibbeler Mechanics, Kotler Marketing, Constitutional & Islamic Jurisprudence.',
-          lecture: 'Applied Labs, Financial Modeling, Case Law Analysis & Engineering Design.',
-          notes: 'Case-Study Summaries, Analytical Frameworks & Comprehensive Exam Guides.',
-          rabita: 'Al-Jazari’s "Book of Knowledge of Ingenious Mechanical Devices" (1206 CE) established foundational principles of robotics and mechanical engineering.'
-        }
-      ],
-      mizanFolders: [
-        {
-          id: 'bukhari', title: 'Sahih al-Bukhari', sub: 'Al-Jami as-Sahih • Imam Muhammad ibn Ismail al-Bukhari',
-          ahadith: [
-            {
-              id: 'b1', title: 'Hadith #1: Actions Are Judged by Intentions (Hadith-e-Niyyah)',
-              arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى دُنْيَا يُصِيبُهَا أَوْ إِلَى امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ',
-              translation: 'Tamam a’maal ka daromad niyyaton par hai aur har shakhs ke liye wahi hai jiski usne niyyat ki. Pas jiski hijrat dunya hasil karne ya kisi aurat se nikah karne ke liye ho, toh uski hijrat usi cheez ki taraf shumar hogi jiski taraf usne hijrat ki.',
-              reference: 'Sahih al-Bukhari, Kitab Bad’ al-Wahy, Hadith #1 (Muttafaqun Alayh — Sahih Muslim #1907) | Darja: Sahih Mutawatir bil-Ma’na',
-              sanad: [
-                'Rasoolullah ﷺ (Prophet Muhammad)',
-                'Ameer-ul-Mu’mineen Sayyiduna Umar bin al-Khattab (RadiAllahu Anhu)',
-                'Alqamah bin Waqqas al-Laythi',
-                'Muhammad bin Ibrahim al-Taymi',
-                'Yahya bin Sa’id al-Ansari',
-                'Sufyan bin Uyaynah',
-                'Al-Humaydi (Abdullah bin al-Zubayr)',
-                'Imam Muhammad bin Ismail al-Bukhari (Rahimahullah)'
-              ]
-            },
-            {
-              id: 'b5027', title: 'Hadith #5027: The Best Among You Learn & Teach the Quran',
-              arabic: 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',
-              translation: 'Tum mein se sab se behtareen shakhs woh hai jo Quran Majeed seekhe aur doosron ko sikhaye.',
-              reference: 'Sahih al-Bukhari, Kitab Fada’il al-Quran, Hadith #5027 | Darja: Sahih',
-              sanad: [
-                'Rasoolullah ﷺ (Prophet Muhammad)',
-                'Sayyiduna Uthman bin Affan (RadiAllahu Anhu)',
-                'Abu Abdur-Rahman as-Sulami',
-                'Sa’d bin Ubaydah',
-                'Alqamah bin Marthad',
-                'Shu’bah bin al-Hajjaj',
-                'Hajjaj bin Minhal',
-                'Imam Muhammad bin Ismail al-Bukhari (Rahimahullah)'
-              ]
-            }
+          id: 'boards',
+          title: 'School & College Boards (Grades 9–12)',
+          desc: 'Physics, Chemistry, Math, Computer Science & Biology structured notes.',
+          items: [
+            { title: 'Physics (Grades 9–12)', content: '<strong>Modules:</strong> Mechanics, Optics, Electromagnetism, Modern Physics.<br><br><strong>Islamic Heritage:</strong> Ibn al-Haytham pioneered experimental optics in <em>Kitab al-Manazir</em>.' },
+            { title: 'Mathematics & Calculus', content: '<strong>Modules:</strong> Algebra, Trigonometry, Differential & Integral Calculus.<br><br><strong>Islamic Heritage:</strong> Al-Khwarizmi founded Algebra (<em>Al-Jabr</em>) in Baghdad.' }
           ]
         },
         {
-          id: 'muslim', title: 'Sahih Muslim', sub: 'Al-Musnad as-Sahih • Imam Muslim ibn al-Hajjaj',
-          ahadith: [
-            {
-              id: 'm2699', title: 'Hadith #2699: The Path of Knowledge Leads to Paradise',
-              arabic: 'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',
-              translation: 'Jo shakhs kisi aise raste par chalta hai jismein woh ilm talash karta hai, toh Allah Ta’ala uske liye Jannat ka rasta aasan farma deta hai.',
-              reference: 'Sahih Muslim, Kitab adh-Dhikr wad-Du’a, Hadith #2699 (Sunan Abi Dawud #3641) | Darja: Sahih',
-              sanad: [
-                'Rasoolullah ﷺ (Prophet Muhammad)',
-                'Sayyiduna Abu Hurayrah (RadiAllahu Anhu)',
-                'Abu Salih (Dhakwan)',
-                'Al-A’mash (Sulayman bin Mihran)',
-                'Abu Mu’awiyah',
-                'Yahya bin Yahya al-Tamimi & Abu Bakr bin Abi Shaybah',
-                'Imam Muslim bin al-Hajjaj (Rahimahullah)'
-              ]
-            },
-            {
-              id: 'm55', title: 'Hadith #55: Deen is Sincerity (Ad-Deen an-Nasihah)',
-              arabic: 'الدِّينُ النَّصِيحَةُ، قُلْنَا: لِمَنْ؟ قَالَ: لِلَّهِ وَلِكِتَابِهِ وَلِرَسُولِهِ وَلِأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ',
-              translation: 'Rasoolullah ﷺ ne farmaya: Deen khair-khwahi ka naam hai. Hum ne arz kiya: Kis ke liye? Aap ﷺ ne farmaya: Allah ke liye, Uski Kitab ke liye, Uske Rasool ﷺ ke liye, Musalmanon ke hukmaranon aur aam Musalmanon ke liye.',
-              reference: 'Sahih Muslim, Kitab al-Iman, Hadith #55 | Darja: Sahih',
-              sanad: [
-                'Rasoolullah ﷺ (Prophet Muhammad)',
-                'Sayyiduna Tamim ad-Dari (RadiAllahu Anhu)',
-                'Ata bin Yazid al-Laythi',
-                'Suhayl bin Abi Salih',
-                'Muhammad bin Abbad al-Makki',
-                'Imam Muslim bin al-Hajjaj (Rahimahullah)'
-              ]
-            }
-          ]
-        },
-        {
-          id: 'tafsir', title: 'Tafsir-ul-Quran & Usool', sub: 'Ibn Kathir, Al-Jalalayn & Classical Exegesis',
-          ahadith: [
-            {
-              id: 't1', title: 'Surah Al-Alaq (1–5): The First Revelation on Reading & Pen',
-              arabic: 'اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ ۝ الَّذِي عَلَّمَ بِالْقَلَمِ ۝ عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ',
-              translation: 'Parhiye apne Rabb ke naam se jis ne paida kiya. Us ne insan ko jame hue khoon ke lothre se paida kiya. Parhiye aur aapka Rabb bada karam wala hai. Jis ne qalam ke zariye ilm sikhaya. Insan ko woh sikhaya jo woh nahi janta tha.',
-              reference: 'Surah Al-Alaq (96:1–5) | Tafsir Ibn Kathir — The Foundation of Literacy & Sacred Scholarship',
-              sanad: [
-                'Kalamullah (The Divine Revelation)',
-                'Jibril Ameen (Alayhis Salam) — Ghar-e-Hira',
-                'Khatam-un-Nabiyyin Muhammad ﷺ',
-                'Umm-ul-Mu’mineen Aisha Siddiqah (RadiAllahu Anha)',
-                'Imam Ismail ibn Kathir (Tafsir al-Quran al-Azim)'
-              ]
-            }
-          ]
-        },
-        {
-          id: 'fiqh', title: 'Usool-ul-Fiqh & Maqasid', sub: 'Jurisprudence, Legal Maxims & Scholarly Consensus',
-          ahadith: [
-            {
-              id: 'f1', title: 'Al-Qawa’id al-Fiqhiyyah: The Five Universal Legal Maxims',
-              arabic: 'الأُمُورُ بِمَقَاصِدِهَا • اليَقِينُ لَا يَزُولُ بِالشَّكِّ • المَشَقَّةُ تَجْلِبُ التَّيْسِيرَ • الضَّرَرُ يُزَالُ • العَادَةُ مُحَكَّمَةٌ',
-              translation: '1) Maamlat ka daromad maqasid par hai. 2) Yaqeen shak se zail nahi hota. 3) Mushaqqat aasani ko khinch lati hai. 4) Nuqsan ko door kiya jayega. 5) Urf-o-Aadat (valid custom) shari faisle mein bunyad banti hai.',
-              reference: 'Al-Ashbah wan-Naza’ir (Imam al-Suyuti & Ibn Nujaym) | Classical Islamic Jurisprudence',
-              sanad: [
-                'Derived via Istiqra (Inductive Synthesis) from Quran & Sunnah',
-                'Imam Abu Hanifah, Imam Malik, Imam al-Shafi’i, Imam Ahmad (Rahimahumullah)',
-                'Codified in Al-Ashbah wan-Naza’ir & Majallat al-Ahkam al-Adliyyah'
-              ]
-            }
+          id: 'university',
+          title: 'University Degrees (BS, MS & PhD)',
+          desc: 'Computer Science, Medicine, Engineering, Law & Islamic Studies syllabi.',
+          items: [
+            { title: 'BS / MS Computer Science & AI', content: 'Data Structures, Operating Systems, Cloud Computing (AWS), and Machine Learning.' },
+            { title: 'Medical Sciences (MBBS / Pharm-D)', content: 'Anatomy, Physiology, Pharmacology paired with Ibn Sina’s clinical methodology.' }
           ]
         }
-      ],
-      worldRegions: [
-        { id: 'usa', title: 'United States (AP / MIT OpenCourseWare)', sub: 'Calculus, University Physics, CS50 & American Classics' },
-        { id: 'uk', title: 'United Kingdom (Cambridge / Oxford)', sub: 'O/A Levels, PPE Philosophy, English Literature & Law' },
-        { id: 'saudi', title: 'Saudi Arabia (Madinah & Umm al-Qura)', sub: 'Durus al-Lughah al-Arabiyyah, Balaghah & Classical Texts' },
-        { id: 'japan', title: 'Japan (STEM & Kaizen Literature)', sub: 'Engineering Mathematics, Robotics & Systems Thinking' },
-        { id: 'pak', title: 'Pakistan (Iqbal, Classical Urdu & History)', sub: 'Kulliyat-e-Iqbal, Tarikh-e-Pakistan & Literary Heritage' }
       ]
-    };
-
-    // ALL 114 SURAHS LIST
-    const SURAHS = [
-      "Al-Fatihah","Al-Baqarah","Aal-E-Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus",
-      "Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha",
-      "Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum",
-      "Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir",
-      "Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf",
-      "Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah",
-      "As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij",
-      "Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa",
-      "At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad",
-      "Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat",
-      "Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr",
-      "Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"
-    ];
-
-    const HIKMAH_QUOTES = [
-      '"طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ" — Seeking knowledge is an obligation upon every Muslim.',
-      '"رَبِّ زِدْنِي عِلْمًا" — My Lord, increase me in knowledge. (Surah Ta-Ha 20:114)',
-      '"The ink of the scholar is more sacred than the blood of the martyr." — Classical Islamic Maxim',
-      '"Knowledge without action is like a tree without fruit." — Imam al-Ghazali (Ihya Ulum al-Din)',
-      '"Read! In the Name of your Lord who created, created man from a clinging substance." (Surah Al-Alaq 96:1-2)'
-    ];
-    let hikmahIndex = 0;
-
-    // 2. NAVIGATION STATE (FILE-WITHIN-FILE)
-    let navStack = []; // [{ label, renderFn }]
-
-    function pushView(label, renderFn) {
-      navStack.push({ label, renderFn });
-      updateBreadcrumbs();
-      renderFn();
-    }
-
-    function jumpToCrumb(index) {
-      navStack = navStack.slice(0, index + 1);
-      updateBreadcrumbs();
-      navStack[index].renderFn();
-    }
-
-    function goHome() {
-      navStack = [];
-      document.getElementById('globalSearch').value = '';
-      document.getElementById('navControlBar').style.display = 'none';
-      const app = document.getElementById('appView');
-      app.innerHTML = `
-        <div class="pillars-grid">
-          ${DATA.pillars.map(p => `
-            <div class="pillar-card" onclick="openPillar('${p.id}')">
-              <div>
-                <div class="pillar-top">
-                  <span class="pillar-badge">${p.badge}</span>
-                  <span class="pillar-arabic arabic">${p.arabic}</span>
-                </div>
-                <h2>${p.title}</h2>
-                <p>${p.desc}</p>
-              </div>
-              <div class="pillar-footer">
-                <span>${p.meta}</span>
-                <span>Open Sanctuary →</span>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function updateBreadcrumbs() {
-      const bar = document.getElementById('navControlBar');
-      const crumbs = document.getElementById('breadcrumbs');
-      if (navStack.length === 0) {
-        bar.style.display = 'none';
-        return;
-      }
-      bar.style.display = 'flex';
-      let html = `<span class="crumb-item" onclick="goHome()">🏠 Home</span>`;
-      navStack.forEach((item, idx) => {
-        const isLast = idx === navStack.length - 1;
-        html += ` <span>/</span> <span class="crumb-item ${isLast ? 'crumb-active' : ''}" onclick="jumpToCrumb(${idx})">${item.label}</span>`;
-      });
-      crumbs.innerHTML = html;
-    }
-
-    // 3. PILLAR & NESTED FOLDER RENDERERS
-    function openPillar(id) {
-      if (id === 'al-afaq') {
-        pushView('Al-Afaq', () => {
-          document.getElementById('appView').innerHTML = `
-            <div class="folder-grid">
-              ${DATA.afaqCategories.map(c => `
-                <div class="folder-item" onclick="openAfaqCategory('${c.id}', '${c.title}')">
-                  <div class="folder-info">
-                    <h3>📁 ${c.title}</h3>
-                    <span>${c.sub}</span>
-                  </div>
-                  <div class="folder-icon">→</div>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        });
-      } else if (id === 'al-mizan') {
-        pushView('Al-Mizan', () => {
-          document.getElementById('appView').innerHTML = `
-            <div class="folder-grid">
-              ${DATA.mizanFolders.map(f => `
-                <div class="folder-item" onclick="openMizanFolder('${f.id}')">
-                  <div class="folder-info">
-                    <h3>📜 ${f.title}</h3>
-                    <span>${f.sub}</span>
-                  </div>
-                  <div class="folder-icon">→</div>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        });
-      } else if (id === 'maktaba') {
-        pushView('Maktaba-tul-Aalam', () => {
-          document.getElementById('appView').innerHTML = `
-            <div class="folder-grid">
-              ${DATA.worldRegions.map(r => `
-                <div class="folder-item" onclick="openWorldRegion('${r.id}', '${r.title}', '${r.sub}')">
-                  <div class="folder-info">
-                    <h3>🌍 ${r.title}</h3>
-                    <span>${r.sub}</span>
-                  </div>
-                  <div class="folder-icon">→</div>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        });
-      }
-    }
-
-    function openAfaqCategory(catId, title) {
-      if (catId === 'boards') {
-        pushView('Pakistani Boards', () => {
-          document.getElementById('appView').innerHTML = `
-            <div class="folder-grid">
-              ${DATA.boardsList.map(b => `
-                <div class="folder-item" onclick="openBoardClasses('${b.title}')">
-                  <div class="folder-info">
-                    <h3>🏛️ ${b.title}</h3>
-                    <span>${b.sub}</span>
-                  </div>
-                  <div class="folder-icon">→</div>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        });
-      } else {
-        pushView('Higher Academia', () => {
-          document.getElementById('appView').innerHTML = `
-            <div class="folder-grid">
-              ${DATA.universityPrograms.map(u => `
-                <div class="folder-item" onclick="openSubjectReader('${u.title}', '${u.sub}', 'uni', '${u.id}')">
-                  <div class="folder-info">
-                    <h3>🎓 ${u.title}</h3>
-                    <span>${u.sub}</span>
-                  </div>
-                  <div class="folder-icon">→</div>
-                </div>
-              `).join('')}
-            </div>
-          `;
-        });
-      }
-    }
-
-    function openBoardClasses(boardName) {
-      pushView(boardName, () => {
-        document.getElementById('appView').innerHTML = `
-          <div class="folder-grid">
-            ${DATA.classesList.map(cls => `
-              <div class="folder-item" onclick="openClassSubjects('${boardName}', '${cls}')">
-                <div class="folder-info">
-                  <h3>📚 ${cls}</h3>
-                  <span>${boardName} • Core Science & Arts Subjects</span>
-                </div>
-                <div class="folder-icon">→</div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      });
-    }
-
-    function openClassSubjects(boardName, className) {
-      pushView(className, () => {
-        document.getElementById('appView').innerHTML = `
-          <div class="folder-grid">
-            ${DATA.boardSubjects.map(sub => `
-              <div class="folder-item" onclick="openSubjectReader('${sub.title} (${className})', '${boardName}', 'board', '${sub.id}')">
-                <div class="folder-info">
-                  <h3>📖 ${sub.title}</h3>
-                  <span>${sub.chapters}</span>
-                </div>
-                <div class="folder-icon">→</div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      });
-    }
-
-    function openSubjectReader(fullTitle, subtitle, type, itemId) {
-      const item = type === 'board'
-        ? DATA.boardSubjects.find(s => s.id === itemId)
-        : DATA.universityPrograms.find(u => u.id === itemId);
-
-      pushView(fullTitle, () => {
-        document.getElementById('appView').innerHTML = `
-          <div class="reader-card">
-            <div class="reader-header">
-              <div>
-                <span class="pillar-badge">${subtitle}</span>
-                <h2 style="margin-top:0.4rem;">${fullTitle}</h2>
-              </div>
-              <button class="btn-gold" onclick="saveToVault('${fullTitle.replace(/'/g, "")}', '${subtitle}')">🔖 Save to Vault</button>
-            </div>
-
-            <div class="tabs">
-              <button class="tab-btn active" onclick="switchReaderTab(this, 'tabBook')">📘 Textbook & Syllabus</button>
-              <button class="tab-btn" onclick="switchReaderTab(this, 'tabLecture')">🎥 Conceptual Lectures</button>
-              <button class="tab-btn" onclick="switchReaderTab(this, 'tabNotes')">⚡ Smart Notes & Exam</button>
-            </div>
-
-            <div id="tabBook" class="reader-tab-content" style="line-height:1.65; font-size:0.92rem;">${item.book}</div>
-            <div id="tabLecture" class="reader-tab-content" style="display:none; line-height:1.65; font-size:0.92rem;">${item.lecture}</div>
-            <div id="tabNotes" class="reader-tab-content" style="display:none; line-height:1.65; font-size:0.92rem;">${item.notes}</div>
-
-            <div class="rabita-box">
-              <h4>🌿 Ilm-e-Rabita • Islamic Scientific Heritage</h4>
-              <p>${item.rabita}</p>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function switchReaderTab(btn, targetId) {
-      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      btn.closest('.reader-card').querySelectorAll('.reader-tab-content').forEach(el => el.style.display = 'none');
-      document.getElementById(targetId).style.display = 'block';
-    }
-
-    // AL-MIZAN NESTED VIEW + VISUAL SANAD TREE
-    function openMizanFolder(folderId) {
-      const folder = DATA.mizanFolders.find(f => f.id === folderId);
-      pushView(folder.title, () => {
-        document.getElementById('appView').innerHTML = `
-          <div class="folder-grid" style="grid-template-columns: 1fr;">
-            ${folder.ahadith.map(h => `
-              <div class="folder-item" onclick="openHadithDetail('${folderId}', '${h.id}')">
-                <div class="folder-info">
-                  <h3>✨ ${h.title}</h3>
-                  <span>${h.reference}</span>
-                </div>
-                <div class="folder-icon">Read →</div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      });
-    }
-
-    function openHadithDetail(folderId, hadithId) {
-      const folder = DATA.mizanFolders.find(f => f.id === folderId);
-      const h = folder.ahadith.find(item => item.id === hadithId);
-
-      pushView(h.title.split(':')[0], () => {
-        document.getElementById('appView').innerHTML = `
-          <div class="reader-card">
-            <div class="reader-header">
-              <div>
-                <span class="pillar-badge">${folder.title}</span>
-                <h2 style="margin-top:0.4rem;">${h.title}</h2>
-              </div>
-              <button class="btn-gold" onclick="saveToVault('${h.title.replace(/'/g, "")}', '${folder.title}')">🔖 Save to Vault</button>
-            </div>
-
-            <div class="hadith-matan arabic">${h.arabic}</div>
-            <p style="font-size:0.95rem; line-height:1.7; margin-bottom:0.8rem;"><strong>Tarjuma / Translation:</strong> ${h.translation}</p>
-            <p style="font-size:0.82rem; color:var(--emerald-accent); font-weight:600;">📚 Hawala: ${h.reference}</p>
-
-            <div class="sanad-tree">
-              <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:1px; color:var(--gold); font-weight:700; margin-bottom:0.75rem;">
-                🔗 Mukammal Sanad (Visual Chain of Narrators)
-              </div>
-              ${h.sanad.map(narrator => `<div class="sanad-node">${narrator}</div>`).join('')}
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function openWorldRegion(id, title, sub) {
-      pushView(title, () => {
-        document.getElementById('appView').innerHTML = `
-          <div class="reader-card">
-            <div class="reader-header">
-              <div>
-                <span class="pillar-badge">Maktaba-tul-Aalam</span>
-                <h2 style="margin-top:0.4rem;">${title}</h2>
-                <p style="color:var(--text-muted); font-size:0.86rem; margin-top:0.25rem;">${sub}</p>
-              </div>
-              <button class="btn-gold" onclick="saveToVault('${title}', 'World Curriculum')">🔖 Save to Vault</button>
-            </div>
-            <p style="line-height:1.65; font-size:0.92rem;">
-              Curated primary textbooks, open-access university syllabi, and foundational classics from <strong>${title}</strong>. Use the <em>Split Research Pad</em> above to take comparative notes alongside your study session.
-            </p>
-          </div>
-        `;
-      });
-    }
-
-    // 4. GLOBAL SEARCH
-    function handleSearch(query) {
-      const q = query.trim().toLowerCase();
-      if (!q) { goHome(); return; }
-
-      let results = [];
-      DATA.boardSubjects.forEach(s => {
-        if (s.title.toLowerCase().includes(q) || s.chapters.toLowerCase().includes(q)) {
-          results.push({ title: `Board Subject: ${s.title}`, sub: s.chapters, action: () => openSubjectReader(`${s.title} (Boards 9th–12th)`, 'All Pakistan Boards', 'board', s.id) });
-        }
-      });
-      DATA.universityPrograms.forEach(u => {
-        if (u.title.toLowerCase().includes(q) || u.sub.toLowerCase().includes(q)) {
-          results.push({ title: `University: ${u.title}`, sub: u.sub, action: () => openSubjectReader(u.title, u.sub, 'uni', u.id) });
-        }
-      });
-      DATA.mizanFolders.forEach(f => {
-        f.ahadith.forEach(h => {
-          if (h.title.toLowerCase().includes(q) || h.translation.toLowerCase().includes(q)) {
-            results.push({ title: `${f.title}: ${h.title}`, sub: h.reference, action: () => openHadithDetail(f.id, h.id) });
+    },
+    {
+      id: 'sacred',
+      icon: '📜',
+      badge: 'Sacred Sciences',
+      arabic: 'میزان العلم',
+      title: 'Quran, Hadith & Islamic Studies',
+      desc: 'Authentic Ahadith with visual Sanad (narrator chain), Tafsir & Fiqh.',
+      meta: 'Ba-Sanad & Verified',
+      subfolders: [
+        {
+          id: 'bukhari',
+          title: 'Sahih al-Bukhari (Visual Sanad)',
+          desc: 'Authentic narrations with complete narrator chain back to Rasoolullah ﷺ.',
+          hadith: {
+            title: 'Hadith #1: Actions are by Intentions',
+            arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى...',
+            translation: 'Actions are judged solely by intentions, and every person shall have only what they intended...',
+            ref: 'Sahih al-Bukhari, Book 1, Hadith #1 | Grade: Sahih',
+            sanad: [
+              'Rasoolullah ﷺ (Prophet Muhammad)',
+              'Umar ibn al-Khattab (RA)',
+              'Alqamah ibn Waqqas al-Laythi',
+              'Muhammad ibn Ibrahim al-Taymi',
+              'Yahya ibn Sa’id al-Ansari',
+              'Sufyan al-Thawri',
+              'Al-Humaydi',
+              'Imam Muhammad ibn Ismail al-Bukhari'
+            ]
           }
-        });
-      });
-
-      window._searchResults = results;
-      document.getElementById('navControlBar').style.display = 'flex';
-      document.getElementById('breadcrumbs').innerHTML = `<span class="crumb-active">🔍 Search Results (${results.length})</span>`;
-      document.getElementById('appView').innerHTML = results.length
-        ? `<div class="folder-grid" style="grid-template-columns:1fr;">
-            ${results.map((r, i) => `
-              <div class="folder-item" onclick="window._searchResults[${i}].action()">
-                <div class="folder-info"><h3>${r.title}</h3><span>${r.sub}</span></div>
-                <div class="folder-icon">Open →</div>
-              </div>
-            `).join('')}
-          </div>`
-        : `<div class="reader-card"><p style="color:var(--text-muted);">No matching chapters, degrees, or Ahadith found for "${query}".</p></div>`;
+        },
+        {
+          id: 'tafsir',
+          title: 'Holy Quran & Classical Tafsir',
+          desc: 'Thematic Surah summaries and Tafsir Ibn Kathir insights.',
+          items: [
+            { title: 'Surah Al-Fatihah', content: 'The essence of the Quran: Praise of Allah, Accountability, and seeking the Straight Path.' },
+            { title: 'Surah Al-Alaq', content: 'Establishes reading, writing, and scientific inquiry as sacred acts.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'skills',
+      icon: '💻',
+      badge: 'Modern Career',
+      arabic: 'المهارة',
+      title: 'Digital Skills & Freelancing',
+      desc: 'Freelancing, Digital Marketing, AI Prompt Vault & Interactive Trackers.',
+      meta: 'Roadmaps + AI Vault',
+      subfolders: [
+        {
+          id: 'freelancing',
+          title: 'Freelancing & Remote Work',
+          desc: 'Interactive checklist to launch on Upwork, Fiverr & LinkedIn.',
+          checklist: [
+            'Build high-converting Upwork & Fiverr profile with portfolio',
+            'Write personalized, client-focused proposals',
+            'Set up global payments (Payoneer / Wise / Bank)',
+            'Deliver first 3 projects with 5-star reviews'
+          ]
+        },
+        {
+          id: 'marketing',
+          title: 'Digital Marketing & E-Commerce',
+          desc: 'SEO, Meta/Google Ads, Shopify & Amazon roadmap.',
+          checklist: [
+            'Master Keyword Research & On-Page SEO',
+            'Run targeted Meta & Google Search Ad campaigns',
+            'Launch a complete Shopify / WooCommerce store'
+          ]
+        },
+        {
+          id: 'aivault',
+          title: 'AI & Prompt Engineering Vault',
+          desc: 'One-click copy prompts for study, coding & freelancing.',
+          prompts: [
+            { label: 'University Professor Prompt', code: 'Explain [TOPIC] from first principles with 2 real-world examples and 5 MCQs.' },
+            { label: 'Upwork Proposal Prompt', code: 'Write a concise Upwork proposal for [PROJECT] solving the client’s core problem with 2 smart questions.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'kids',
+      icon: '🌍',
+      badge: 'Global Kids Hub',
+      arabic: 'گلستانِ أطفال',
+      title: 'Kids Global Academy',
+      desc: 'USA, UK, Saudi, Japan & Pakistan kids study books + Prophets’ stories.',
+      meta: 'Ages 4–14 • 5 Countries',
+      subfolders: [
+        {
+          id: 'intl_kids',
+          title: 'International Kids Books (By Country)',
+          desc: 'Curated primary textbooks from 5 global systems.',
+          items: [
+            { title: '🇬🇧 UK (Oxford & Cambridge Primary)', content: 'Oxford International Primary English, Cambridge Math & World Watch.' },
+            { title: '🇺🇸 USA (Common Core & STEM Kids)', content: 'Visual Reading, Math Adventures & Beginner Coding Logic.' },
+            { title: '🇸🇦 Saudi & 🇵🇰 Pakistan (Qaida & Ethics)', content: 'Noorani Qaida, Tajweed for Kids & Bilingual Moral Stories.' },
+            { title: '🇯🇵 Japan (Kokugo & Soroban Math)', content: 'Japanese visual logic puzzles and mental arithmetic basics.' }
+          ]
+        },
+        {
+          id: 'prophets_kids',
+          title: 'Stories of the Prophets',
+          desc: 'Authentic stories of Prophet Ibrahim, Musa, Isa & Muhammad ﷺ.',
+          items: [
+            { title: 'Prophet Ibrahim (AS) & The Stars', content: 'Discovering the One True Creator through reflection on the heavens.' },
+            { title: 'Mercy of Rasoolullah ﷺ', content: 'True stories of honesty, kindness to children, and sharing.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'library',
+      icon: '🏛️',
+      badge: 'World Archives',
+      arabic: 'مکتبۃ العالم',
+      title: 'World Library & Classics',
+      desc: 'Open university textbooks and timeless classics from East & West.',
+      meta: 'East & West Classics',
+      subfolders: [
+        {
+          id: 'east_classics',
+          title: 'Islamic & Eastern Classics',
+          desc: 'Masterpieces from Baghdad, Cordoba, Cairo & Bukhara.',
+          items: [
+            { title: 'Muqaddimah — Ibn Khaldun', content: 'Foundational treatise on sociology, history, and civilization.' },
+            { title: 'Ihya Ulum ad-Din — Imam Al-Ghazali', content: 'Classic work on ethics, sincerity, and inner purification.' }
+          ]
+        },
+        {
+          id: 'west_open',
+          title: 'Global University Open Texts',
+          desc: 'MIT OpenCourseWare, Harvard & OpenStax peer-reviewed books.',
+          items: [
+            { title: 'OpenStax University Physics & Calculus', content: 'Peer-reviewed textbooks used globally in top universities.' },
+            { title: 'SICP — MIT Computer Science', content: 'Classic text on computational thinking and abstraction.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'exam',
+      icon: '🏆',
+      badge: 'Assessment Center',
+      arabic: 'میدانِ امتحان',
+      title: 'Online Quiz & Exam Center',
+      desc: 'Test your knowledge and earn a printable certificate at 75%+.',
+      meta: 'Instant Certificate',
+      isExam: true
     }
+  ];
 
-    // 5. SAWT-UL-HIKMAH AUDIO STUDIO (ALL 114 SURAHS + QARIS)
-    let currentSurahNum = 1;
-    function renderSurahList(filter = '') {
-      const container = document.getElementById('surahList');
-      const f = filter.toLowerCase();
-      container.innerHTML = SURAHS.map((name, idx) => {
-        const num = idx + 1;
-        const padded = String(num).padStart(3, '0');
-        if (f && !name.toLowerCase().includes(f) && !String(num).includes(f)) return '';
-        return `
-          <div class="surah-row ${currentSurahNum === num ? 'playing' : ''}" onclick="playSurah(${num}, '${name}')">
-            <span><strong>${padded}.</strong> Surah ${name}</span>
-            <span style="color:var(--gold); font-size:0.76rem;">▶ Play</span>
+  const WISDOMS = [
+    { ar: 'طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ', en: 'Seeking knowledge is an obligation upon every Muslim.' },
+    { ar: 'وَقُل رَّبِّ زِدْنِي عِلْمًا', en: 'And say: My Lord, increase me in knowledge. (20:114)' },
+    { ar: 'خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ', en: 'The best of people are those most beneficial to others.' }
+  ];
+  let wisdomIdx = 0;
+  function nextWisdom() {
+    wisdomIdx = (wisdomIdx + 1) % WISDOMS.length;
+    document.getElementById('wisdom-text').innerHTML = `<span class="ar">${WISDOMS[wisdomIdx].ar}</span> ${WISDOMS[wisdomIdx].en}`;
+  }
+
+  function renderHome() {
+    document.getElementById('home-view').innerHTML = PILLARS.map(p => `
+      <article class="pillar-card" onclick="openPillar('${p.id}')">
+        <div>
+          <div class="card-head">
+            <span class="card-tag">${p.icon} ${p.badge}</span>
+            <span class="card-arabic">${p.arabic}</span>
           </div>
-        `;
-      }).join('');
-    }
+          <h2>${p.title}</h2>
+          <p>${p.desc}</p>
+        </div>
+        <div class="card-foot">
+          <span class="meta">${p.meta}</span>
+          <span class="enter">Enter →</span>
+        </div>
+      </article>
+    `).join('');
+  }
 
-    function playSurah(num, name) {
-      currentSurahNum = num;
-      const server = document.getElementById('qariSelect').value;
-      const qariName = document.getElementById('qariSelect').options[document.getElementById('qariSelect').selectedIndex].text;
-      const padded = String(num).padStart(3, '0');
-      const audio = document.getElementById('mainAudio');
-      audio.src = `${server}${padded}.mp3`;
-      audio.play();
-      document.getElementById('nowPlayingTitle').textContent = `${padded}. Surah ${name} — ${qariName}`;
-      renderSurahList();
-    }
+  function goHome() {
+    document.getElementById('explorer-view').style.display = 'none';
+    document.getElementById('home-view').style.display = 'grid';
+    updateLastRead('Sanctuary Home');
+  }
 
-    function changeQari() {
-      playSurah(currentSurahNum, SURAHS[currentSurahNum - 1]);
-    }
-
-    function playAmbience(url, label) {
-      if (!url) return;
-      const audio = document.getElementById('mainAudio');
-      audio.src = url;
-      audio.play();
-      document.getElementById('nowPlayingTitle').textContent = label;
-    }
-
-    // 6. AL-KHAWARIZMI LAB (POMODORO + QUICK QUIZ)
-    let timerSeconds = 25 * 60, timerInterval = null;
-    function updateTimerUI() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-    }
-    function startTimer() {
-      if (timerInterval) return;
-      timerInterval = setInterval(() => {
-        if (timerSeconds > 0) { timerSeconds--; updateTimerUI(); }
-        else { clearInterval(timerInterval); timerInterval = null; alert('Focus session complete! Time for a short break or Salah.'); }
-      }, 1000);
-    }
-    function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
-    function resetTimer() { pauseTimer(); timerSeconds = 25 * 60; updateTimerUI(); }
-
-    const QUIZZES = [
-      { q: 'Who authored "Kitab al-Manazir" (Book of Optics)?', opts: ['Ibn al-Haytham', 'Al-Khwarizmi', 'Ibn Sina'], ans: 0 },
-      { q: 'Which Surah is known as the first revelation in Ghar-e-Hira?', opts: ['Surah Al-Fatihah', 'Surah Al-Alaq', 'Surah Al-Mulk'], ans: 1 },
-      { q: 'What is the SI unit of Electric Charge?', opts: ['Newton', 'Coulomb', 'Tesla'], ans: 1 }
-    ];
-    let qIdx = 0;
-    function renderQuiz() {
-      const item = QUIZZES[qIdx];
-      document.getElementById('quizQ').textContent = item.q;
-      document.getElementById('quizFeedback').textContent = '';
-      document.getElementById('quizOptions').innerHTML = item.opts.map((o, i) => `
-        <button class="btn-ghost" style="justify-content:flex-start;" onclick="checkQuiz(${i})">${o}</button>
-      `).join('');
-    }
-    function checkQuiz(choice) {
-      const fb = document.getElementById('quizFeedback');
-      fb.textContent = choice === QUIZZES[qIdx].ans ? '✅ Correct! MashaAllah.' : '❌ Incorrect — review and try again.';
-    }
-    function nextQuiz() { qIdx = (qIdx + 1) % QUIZZES.length; renderQuiz(); }
-
-    // 7. BAYT-UL-HIKMAH (VAULT), SPLIT PAD, THEME & LIVE PRAYER COUNTDOWN
-    function getVault() { return JSON.parse(localStorage.getItem('kanz_vault') || '[]'); }
-    function saveToVault(title, category) {
-      const v = getVault();
-      if (!v.some(x => x.title === title)) {
-        v.unshift({ title, category });
-        localStorage.setItem('kanz_vault', JSON.stringify(v));
-        renderVault();
-      }
-      openDrawer('vaultDrawer');
-    }
-    function removeVault(idx) {
-      const v = getVault();
-      v.splice(idx, 1);
-      localStorage.setItem('kanz_vault', JSON.stringify(v));
-      renderVault();
-    }
-    function renderVault() {
-      const v = getVault();
-      document.getElementById('vaultCount').textContent = v.length;
-      document.getElementById('vaultItems').innerHTML = v.length
-        ? v.map((item, i) => `
-          <div class="surah-row">
-            <div><strong>${item.title}</strong><br><span style="font-size:0.74rem; color:var(--text-muted);">${item.category}</span></div>
-            <button class="btn-ghost" onclick="removeVault(${i})">🗑️</button>
+  function openPillar(id) {
+    const p = PILLARS.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('home-view').style.display = 'none';
+    document.getElementById('explorer-view').style.display = 'flex';
+    updateLastRead(p.title);
+    document.getElementById('breadcrumbs').innerHTML = `<span class="crumb" onclick="goHome()">Home</span> › <span>${p.title}</span>`;
+    if (p.isExam) { renderExamCenter(); return; }
+    document.getElementById('explorer-content').innerHTML = `
+      <div class="sub-grid">
+        ${p.subfolders.map(sf => `
+          <div class="sub-card" onclick="openSubfolder('${p.id}', '${sf.id}')">
+            <h3>📁 ${sf.title}</h3>
+            <p>${sf.desc}</p>
           </div>
-        `).join('')
-        : '<p style="font-size:0.84rem; color:var(--text-muted);">No items bookmarked yet.</p>';
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function openSubfolder(pid, sid) {
+    const p = PILLARS.find(x => x.id === pid);
+    const sf = p.subfolders.find(x => x.id === sid);
+    updateLastRead(`${p.title} › ${sf.title}`);
+    document.getElementById('breadcrumbs').innerHTML = `
+      <span class="crumb" onclick="goHome()">Home</span> ›
+      <span class="crumb" onclick="openPillar('${p.id}')">${p.title}</span> ›
+      <span>${sf.title}</span>
+    `;
+    const c = document.getElementById('explorer-content');
+
+    if (sf.hadith) {
+      const h = sf.hadith;
+      c.innerHTML = `
+        <div class="reader-box">
+          <h2>${h.title}</h2>
+          <div class="arabic-block">${h.arabic}</div>
+          <p><strong>Translation:</strong> ${h.translation}</p>
+          <p style="margin-top:6px; color:var(--gold); font-size:0.78rem;"><strong>Reference:</strong> ${h.ref}</p>
+          <h3 style="margin-top:12px; font-size:0.86rem; color:var(--gold-light);">📜 Visual Chain of Narration (Sanad)</h3>
+          <div class="sanad-tree">${h.sanad.map(n => `<div class="sanad-node">${n}</div>`).join('')}</div>
+        </div>`;
+      return;
     }
 
-    function toggleSplitPad() {
-      const layout = document.getElementById('workspaceLayout');
-      const pad = document.getElementById('researchPad');
-      const active = layout.classList.toggle('active-split');
-      pad.style.display = active ? 'flex' : 'none';
-    }
-    const padArea = document.getElementById('padTextarea');
-    padArea.value = localStorage.getItem('kanz_notes') || '';
-    padArea.addEventListener('input', () => localStorage.setItem('kanz_notes', padArea.value));
-
-    function downloadNotes() {
-      const blob = new Blob([padArea.value], { type: 'text/plain' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Kanz-ul-Uloom-Research-Notes.txt';
-      a.click();
-    }
-
-    function toggleTheme() {
-      const html = document.documentElement;
-      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'emerald' ? 'parchment' : 'emerald');
+    if (sf.checklist) {
+      const saved = JSON.parse(localStorage.getItem('check_' + sid) || '[]');
+      const pct = Math.round((saved.length / sf.checklist.length) * 100);
+      c.innerHTML = `
+        <div class="reader-box">
+          <h2>${sf.title}</h2>
+          <p style="font-size:0.78rem; color:var(--text-muted);">Progress: <strong id="progText">${pct}%</strong></p>
+          <div class="progress-wrap"><div class="progress-fill" id="progBar" style="width:${pct}%"></div></div>
+          ${sf.checklist.map((item, idx) => `
+            <label class="check-item">
+              <input type="checkbox" ${saved.includes(idx) ? 'checked' : ''} onchange="toggleCheck('${sid}', ${idx}, ${sf.checklist.length})">
+              <span>${item}</span>
+            </label>`).join('')}
+        </div>`;
+      return;
     }
 
-    function nextHikmah() {
-      hikmahIndex = (hikmahIndex + 1) % HIKMAH_QUOTES.length;
-      document.getElementById('hikmahText').textContent = HIKMAH_QUOTES[hikmahIndex];
-    }
-    function copyHikmah() {
-      navigator.clipboard.writeText(document.getElementById('hikmahText').textContent);
-      alert('Wisdom quote copied to clipboard!');
-    }
-
-    function openDrawer(id) { document.getElementById(id).classList.add('open'); }
-    function closeDrawer(id) { document.getElementById(id).classList.remove('open'); }
-    function closeDrawerOnBg(e, id) { if (e.target.id === id) closeDrawer(id); }
-
-    // Mizan-ul-Waqt (Live Next Prayer Countdown for Punjab/Pakistan)
-    function updatePrayerCountdown() {
-      const now = new Date();
-      const prayers = [
-        { name: 'Fajr', h: 5, m: 25 },
-        { name: 'Dhuhr', h: 12, m: 15 },
-        { name: 'Asr', h: 15, m: 30 },
-        { name: 'Maghrib', h: 17, m: 5 },
-        { name: 'Isha', h: 18, m: 35 }
-      ];
-      let next = null;
-      for (const p of prayers) {
-        const t = new Date(now); t.setHours(p.h, p.m, 0, 0);
-        if (t > now) { next = { name: p.name, diff: t - now }; break; }
-      }
-      if (!next) {
-        const t = new Date(now); t.setDate(t.getDate() + 1); t.setHours(5, 25, 0, 0);
-        next = { name: 'Fajr', diff: t - now };
-      }
-      const hrs = Math.floor(next.diff / 3600000);
-      const mins = Math.floor((next.diff % 3600000) / 60000);
-      document.getElementById('prayerCountdown').textContent = `${next.name} in ${hrs}h ${mins}m`;
+    if (sf.prompts) {
+      c.innerHTML = `
+        <div class="reader-box">
+          <h2>${sf.title}</h2>
+          ${sf.prompts.map((pr, i) => `
+            <div class="prompt-card">
+              <strong style="color:var(--gold-light); font-size:0.82rem;">${pr.label}</strong>
+              <code id="prm_${i}">${pr.code}</code>
+              <button class="pill-btn" onclick="copyText('prm_${i}')">📋 Copy</button>
+            </div>`).join('')}
+        </div>`;
+      return;
     }
 
-    // INIT
-    goHome();
-    renderSurahList();
-    renderQuiz();
-    renderVault();
-    updatePrayerCountdown();
-    setInterval(updatePrayerCountdown, 30000);
-  </script>
+    c.innerHTML = `
+      <div class="sub-grid">
+        ${sf.items.map(it => `
+          <div class="reader-box">
+            <h3 style="color:var(--gold-light); font-size:0.92rem; margin-bottom:6px;">📖 ${it.title}</h3>
+            <p style="font-size:0.8rem;">${it.content}</p>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  function toggleCheck(sid, idx, total) {
+    let saved = JSON.parse(localStorage.getItem('check_' + sid) || '[]');
+    saved = saved.includes(idx) ? saved.filter(i => i !== idx) : [...saved, idx];
+    localStorage.setItem('check_' + sid, JSON.stringify(saved));
+    const pct = Math.round((saved.length / total) * 100);
+    document.getElementById('progBar').style.width = pct + '%';
+    document.getElementById('progText').textContent = pct + '%';
+  }
+
+  /* QUIZ & CERTIFICATE */
+  const QUIZ = [
+    { q: 'Who authored "Kitab al-Manazir" (Book of Optics)?', opts: ['Ibn al-Haytham', 'Al-Khwarizmi', 'Ibn Battuta'], ans: 0 },
+    { q: 'First Hadith in Sahih al-Bukhari emphasizes:', opts: ['Fasting', 'Intentions (Niyyah)', 'Zakat'], ans: 1 },
+    { q: 'SEO stands for:', opts: ['Search Engine Optimization', 'Social Engagement Order', 'System Entry Output'], ans: 0 },
+    { q: 'Which Surah is "The Opening" of the Quran?', opts: ['Al-Ikhlas', 'Al-Fatihah', 'Al-Mulk'], ans: 1 }
+  ];
+  let userAns = {};
+
+  function renderExamCenter() {
+    userAns = {};
+    document.getElementById('explorer-content').innerHTML = `
+      <div class="reader-box">
+        <h2>🏆 Global Assessment &amp; Certificate Hall</h2>
+        ${QUIZ.map((item, qi) => `
+          <div style="margin-bottom:10px;">
+            <strong style="font-size:0.82rem;">Q${qi + 1}. ${item.q}</strong>
+            ${item.opts.map((opt, oi) => `<button class="quiz-opt" id="q_${qi}_${oi}" onclick="selOpt(${qi}, ${oi})">${opt}</button>`).join('')}
+          </div>`).join('')}
+        <button class="pill-btn gold-pill" onclick="submitQuiz()">Submit &amp; Get Certificate ✨</button>
+        <div id="quizResult"></div>
+      </div>`;
+  }
+  function selOpt(qi, oi) {
+    userAns[qi] = oi;
+    for (let i = 0; i < 3; i++) {
+      const el = document.getElementById(`q_${qi}_${i}`);
+      if (el) el.style.borderColor = i === oi ? 'var(--gold)' : 'var(--border-subtle)';
+    }
+  }
+  function submitQuiz() {
+    let score = 0;
+    QUIZ.forEach((q, i) => { if (userAns[i] === q.ans) score++; });
+    const pct = Math.round((score / QUIZ.length) * 100);
+    const res = document.getElementById('quizResult');
+    if (pct >= 75) {
+      const name = prompt('You scored ' + pct + '%! Enter your name for the certificate:') || 'Distinguished Scholar';
+      res.innerHTML = `
+        <div class="cert-frame">
+          <div style="font-family:'Amiri',serif; font-size:1.3rem; color:var(--gold);">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+          <h2 style="margin:6px 0;">CERTIFICATE OF EXCELLENCE</h2>
+          <p>Awarded to <strong style="color:var(--gold-light); font-size:1.1rem;">${name}</strong> for passing with <strong>${pct}%</strong>.</p>
+          <button class="pill-btn gold-pill" style="margin-top:10px;" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>`;
+    } else {
+      res.innerHTML = `<p style="margin-top:10px; color:var(--gold-light);">Score: <strong>${pct}%</strong>. Score 75%+ to unlock your certificate!</p>`;
+    }
+  }
+
+  /* MODALS */
+  let fcIdx = 0, fcFlip = false;
+  const CARDS = [
+    { f: 'الحكمة (Al-Hikmah)', b: 'Wisdom — Placing everything in its rightful place.' },
+    { f: 'Newton’s 2nd Law', b: 'F = m × a (Force = mass × acceleration).' },
+    { f: 'Sanad (سند)', b: 'Unbroken chain of authentic Hadith narrators.' }
+  ];
+
+  function openModal(type) {
+    const body = document.getElementById('modalBody');
+    document.getElementById('modalBackdrop').style.display = 'grid';
+    if (type === 'moodModal') {
+      body.innerHTML = `
+        <div class="modal-head"><h3>💚 Ayah for Your Heart</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="pill-btn" onclick="showMood('anxious')">Anxious</button>
+          <button class="pill-btn" onclick="showMood('focus')">Need Focus</button>
+          <button class="pill-btn" onclick="showMood('grateful')">Grateful</button>
+        </div>
+        <div id="moodOut" class="reader-box">Select how you feel above.</div>`;
+    } else if (type === 'flashModal') {
+      fcFlip = false;
+      body.innerHTML = `
+        <div class="modal-head"><h3>🗂️ Active-Recall Flashcards</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div class="flashcard" onclick="flipCard()" id="fcBox"><div><small style="color:var(--gold);">CLICK TO FLIP</small><h3 style="margin-top:6px;">${CARDS[fcIdx].f}</h3></div></div>
+        <button class="pill-btn" onclick="nextCard()">Next →</button>`;
+    } else if (type === 'citeModal') {
+      body.innerHTML = `
+        <div class="modal-head"><h3>📑 Instant Citation Tool</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <input id="cAuth" placeholder="Author / Imam" style="width:100%; padding:7px; margin-bottom:6px; border-radius:7px; border:1px solid var(--border-subtle); background:rgba(0,0,0,0.2); color:var(--text-main);">
+        <input id="cTitle" placeholder="Book / Hadith Title" style="width:100%; padding:7px; margin-bottom:8px; border-radius:7px; border:1px solid var(--border-subtle); background:rgba(0,0,0,0.2); color:var(--text-main);">
+        <button class="pill-btn gold-pill" onclick="genCite()">Generate</button>
+        <p id="cOut" style="margin-top:10px; font-size:0.8rem; color:var(--gold-light);"></p>`;
+    } else if (type === 'soundModal') {
+      body.innerHTML = `
+        <div class="modal-head"><h3>🎧 Quran Audio Player</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <button class="pill-btn gold-pill" onclick="playSurah('Surah Al-Fatihah', 'https://server8.mp3quran.net/afs/001.mp3')">▶ Surah Al-Fatihah</button>
+          <button class="pill-btn gold-pill" onclick="playSurah('Surah Ar-Rahman', 'https://server8.mp3quran.net/afs/055.mp3')">▶ Surah Ar-Rahman</button>
+          <button class="pill-btn gold-pill" onclick="playSurah('Surah Al-Mulk', 'https://server8.mp3quran.net/afs/067.mp3')">▶ Surah Al-Mulk</button>
+        </div>`;
+    } else if (type === 'astroModal') {
+      body.innerHTML = `
+        <div class="modal-head"><h3>✨ Golden Astrolabe Map</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <p style="font-size:0.8rem; line-height:1.55;">
+          <strong>Quranic Reflection</strong> ➔ <strong>Al-Khwarizmi</strong> (Algorithms &amp; AI) ➔ <strong>Ibn al-Haytham</strong> (Optics &amp; Physics) ➔ <strong>Ibn Sina</strong> (Modern Medicine).
+        </p>`;
+    }
+  }
+  function closeModal() { document.getElementById('modalBackdrop').style.display = 'none'; }
+  function showMood(m) {
+    const map = {
+      anxious: '<strong>Surah Ash-Sharh (94:5):</strong> <em>"Indeed, with hardship comes ease."</em>',
+      focus: '<strong>Dua (20:25):</strong> <em>"Rabbi-shrah li sadri wa yassir li amri."</em>',
+      grateful: '<strong>Surah Ibrahim (14:7):</strong> <em>"If you are grateful, I will surely increase you."</em>'
+    };
+    document.getElementById('moodOut').innerHTML = map[m];
+  }
+  function flipCard() {
+    fcFlip = !fcFlip;
+    document.getElementById('fcBox').innerHTML = `<div><small style="color:var(--gold);">${fcFlip ? 'ANSWER' : 'QUESTION'}</small><h3 style="margin-top:6px;">${fcFlip ? CARDS[fcIdx].b : CARDS[fcIdx].f}</h3></div>`;
+  }
+  function nextCard() { fcIdx = (fcIdx + 1) % CARDS.length; openModal('flashModal'); }
+  function genCite() {
+    document.getElementById('cOut').textContent = `${document.getElementById('cAuth').value || 'Author'}. (2026). ${document.getElementById('cTitle').value || 'Title'}. Kanz-ul-Uloom Archive.`;
+  }
+
+  /* AUDIO & UTILS */
+  const bgAudio = new Audio();
+  function playSurah(t, u) {
+    bgAudio.src = u; bgAudio.play();
+    document.getElementById('audioLabel').textContent = '🎧 ' + t;
+    document.getElementById('audioBar').style.display = 'flex';
+    document.getElementById('playPauseBtn').textContent = 'Pause';
+    closeModal();
+  }
+  function togglePlayAudio() {
+    if (bgAudio.paused) { bgAudio.play(); document.getElementById('playPauseBtn').textContent = 'Pause'; }
+    else { bgAudio.pause(); document.getElementById('playPauseBtn').textContent = 'Play'; }
+  }
+  function stopAudio() { bgAudio.pause(); document.getElementById('audioBar').style.display = 'none'; }
+  function toggleTheme() {
+    const h = document.documentElement;
+    h.setAttribute('data-theme', h.getAttribute('data-theme') === 'emerald' ? 'parchment' : 'emerald');
+  }
+  function copyText(id) { navigator.clipboard.writeText(document.getElementById(id).textContent); alert('Copied!'); }
+  function createQuoteCard() {
+    navigator.clipboard.writeText(`"Seeking knowledge is an obligation upon every Muslim." — Kanz-ul-Uloom`);
+    alert('Quote copied!');
+  }
+  function updateLastRead(l) {
+    localStorage.setItem('ku_last_read', l);
+    document.getElementById('lastReadLabel').textContent = l;
+  }
+  function handleSearch(q) {
+    q = q.trim().toLowerCase();
+    if (!q) { goHome(); return; }
+    const m = PILLARS.filter(p => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+    document.getElementById('home-view').style.display = 'grid';
+    document.getElementById('explorer-view').style.display = 'none';
+    document.getElementById('home-view').innerHTML = m.length ? m.map(p => `
+      <article class="pillar-card" onclick="openPillar('${p.id}')">
+        <div><div class="card-head"><span class="card-tag">${p.icon} ${p.badge}</span><span class="card-arabic">${p.arabic}</span></div>
+        <h2>${p.title}</h2><p>${p.desc}</p></div>
+        <div class="card-foot"><span class="meta">${p.meta}</span><span class="enter">Enter →</span></div>
+      </article>`).join('') : `<p style="color:var(--text-muted); font-size:0.82rem;">No match found for "${q}".</p>`;
+  }
+
+  renderHome();
+  const sl = localStorage.getItem('ku_last_read');
+  if (sl) document.getElementById('lastReadLabel').textContent = sl;
+</script>
 </body>
 </html>
