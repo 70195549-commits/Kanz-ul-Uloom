@@ -63,7 +63,6 @@
       z-index: 0;
     }
 
-    /* TOP HEADER */
     header {
       position: relative;
       z-index: 25;
@@ -127,7 +126,6 @@
     }
     .search-box span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.76rem; color: var(--gold-bright); }
 
-    /* MAIN STAGE */
     main {
       position: relative;
       z-index: 10;
@@ -142,7 +140,6 @@
       margin: 0 auto;
     }
 
-    /* TOP STATUS & SCHOLAR RANK RIBBON */
     .wisdom-ribbon {
       background: var(--panel-bg);
       border: 1px solid rgba(212, 175, 55, 0.38);
@@ -162,7 +159,6 @@
       text-decoration: underline; cursor: pointer; font-size: 0.68rem; font-weight: 700;
     }
 
-    /* 3D ORBITAL STAGE */
     #orbit-stage-wrap {
       position: relative;
       width: 100%;
@@ -194,7 +190,6 @@
     }
     .orbit-arena:active { cursor: grabbing; }
 
-    /* FOLDER MEDALLIONS */
     .medallion {
       position: absolute;
       border-radius: 50%;
@@ -267,7 +262,6 @@
     }
     .medallion.is-front .med-cta { display: inline-block; }
 
-    /* ORBIT CONTROLS */
     .orbit-controls {
       display: flex;
       align-items: center;
@@ -287,7 +281,6 @@
       border: 1px solid rgba(212, 175, 55, 0.38);
     }
 
-    /* BOTTOM QUICK-ACCESS FEATURE DOCK */
     .feature-dock {
       width: 100%;
       max-width: 1060px;
@@ -329,7 +322,6 @@
     .dock-info strong { display: block; font-size: 0.76rem; color: var(--gold-bright); line-height: 1.15; }
     .dock-info span { display: block; font-size: 0.64rem; color: var(--text-muted); margin-top: 2px; }
 
-    /* INNER WORKSPACE + AL-KATIB MARGIN NOTEPAD */
     #explorer-view {
       display: none;
       width: 100%;
@@ -391,7 +383,6 @@
     }
     .reader-box h2 { font-family: 'Cinzel', serif; color: var(--gold-bright); font-size: 1.1rem; margin-bottom: 8px; }
 
-    /* AL-KATIB DIGITAL MARGIN NOTEPAD */
     .katib-panel {
       background: var(--panel-bg);
       border: 1px solid var(--gold);
@@ -407,7 +398,6 @@
       resize: vertical; outline: none; font-family: inherit;
     }
 
-    /* CLICKABLE ARABIC WORDS FOR LUGHAT ANALYZER */
     .arabic-block {
       font-family: 'Amiri', serif;
       font-size: 1.55rem;
@@ -431,7 +421,6 @@
     .sanad-node { position: relative; padding: 3px 0 3px 11px; font-size: 0.78rem; }
     .sanad-node::before { content: "◆"; position: absolute; left: -21px; color: var(--gold-bright); font-size: 0.68rem; }
 
-    /* VIRTUAL ROBOTICS & EMBEDDED LAB */
     .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
     @media (max-width: 720px) { .lab-grid { grid-template-columns: 1fr; } }
     .breadboard {
@@ -467,7 +456,6 @@
       background: radial-gradient(circle, rgba(212,175,55,0.18), transparent); margin-top: 12px;
     }
 
-    /* MODALS */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(18, 3, 7, 0.82);
       z-index: 70; place-items: center; padding: 16px;
@@ -491,7 +479,6 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
 
-    /* PRINT MODE FOR EXECUTIVE PDF NOTES & CERTIFICATES */
     @media print {
       body { background: #fff !important; color: #000 !important; height: auto !important; overflow: visible !important; }
       header, .wisdom-ribbon, #orbit-stage-wrap, .feature-dock, .explorer-bar, .katib-panel, .audio-bar, button { display: none !important; }
@@ -528,7 +515,6 @@
 </header>
 
 <main>
-  <!-- TOP WISDOM & SCHOLAR RANK RIBBON -->
   <div class="wisdom-ribbon">
     <span id="wisdom-text"><span class="ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</span> — Seeking knowledge is an obligation upon every Muslim.</span>
     <button class="ribbon-btn" onclick="nextWisdom()">Next ↻</button>
@@ -536,7 +522,6 @@
     <span>Rank: <strong id="scholarRankBadge" style="color:var(--gold-bright);">Talib-ul-Ilm</strong> • Tasks: <strong id="topTaskBadge" style="color:var(--gold-bright);">0/4</strong></span>
   </div>
 
-  <!-- 3D ORBITAL CAROUSEL VIEW -->
   <section id="orbit-stage-wrap">
     <svg class="orbital-ring-svg" viewBox="0 0 1000 260" fill="none">
       <defs>
@@ -559,7 +544,6 @@
     </div>
   </section>
 
-  <!-- NESTED EXPLORER + AL-KATIB DIGITAL MARGIN -->
   <section id="explorer-view">
     <div class="explorer-bar">
       <div class="breadcrumbs" id="breadcrumbs"></div>
@@ -572,7 +556,6 @@
     <div class="workspace-split">
       <div id="explorer-content"></div>
 
-      <!-- AL-KATIB PERSONAL MARGIN NOTEPAD -->
       <aside class="katib-panel">
         <h4><span>✍️ Al-Katib Study Margin</span><span style="font-size:0.65rem; opacity:0.8;">Auto-Saved</span></h4>
         <textarea id="katibNotes" placeholder="Write personal lecture notes, Arabic roots, or key formulas here..."></textarea>
@@ -584,7 +567,6 @@
     </div>
   </section>
 
-  <!-- BOTTOM QUICK-ACCESS FEATURE DOCK -->
   <section class="feature-dock">
     <div class="dock-card" onclick="openPillar('exam')">
       <div class="dock-icon">🏆</div>
@@ -620,20 +602,17 @@
   </section>
 </main>
 
-<!-- FLOATING QURAN AUDIO BAR -->
 <div class="audio-bar" id="audioBar">
   <span id="audioLabel">🎧 Surah Ar-Rahman</span>
   <button class="tool-pill" onclick="togglePlayAudio()" id="playPauseBtn">Pause</button>
   <button class="close-btn" onclick="stopAudio()">✕</button>
 </div>
 
-<!-- MODAL -->
 <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
   <div class="modal-box" id="modalBody"></div>
 </div>
 
 <script>
-  /* ================= ARABIC LUGHAT DICTIONARY ================= */
   const LUGHAT = {
     'إِنَّمَا': 'Root: أ-ن-م | Particle of restriction: "Solely / Verily only"',
     'الأَعْمَالُ': 'Root: ع-م-ل | Plural of Amal: "Actions, deeds & intentional efforts"',
@@ -642,7 +621,6 @@
     'نَوَى': 'Root: ن-و-ي | Past Tense Verb (Form I): "He intended / resolved"'
   };
 
-  /* ================= 6 CORE PILLARS DATA ================= */
   const PILLARS = [
     {
       id: 'sacred',
@@ -818,7 +796,6 @@
     }
   ];
 
-  /* ================= 3D ORBIT ENGINE ================= */
   let activeIndex = 0;
   let currentLang = 'en';
 
@@ -889,7 +866,6 @@
   });
   window.addEventListener('resize', renderOrbit);
 
-  /* ================= DAY/NIGHT & BILINGUAL TOGGLE ================= */
   function toggleTheme() {
     document.body.classList.toggle('day-mode');
     const isDay = document.body.classList.contains('day-mode');
@@ -907,7 +883,6 @@
     renderOrbit();
   }
 
-  /* ================= NESTED NAVIGATION & SPECIAL LABS ================= */
   function goHome() {
     document.getElementById('explorer-view').style.display = 'none';
     document.getElementById('orbit-stage-wrap').style.display = 'flex';
@@ -947,7 +922,6 @@
     `;
     const c = document.getElementById('explorer-content');
 
-    /* 1. HADITH + INTERACTIVE LUGHAT ROOT ANALYZER */
     if (sf.hadith) {
       const h = sf.hadith;
       const interactiveArabic = h.arabic.split(' ').map(w => `<span class="ar-word" onclick="inspectArabic('${w}')">${w}</span>`).join(' ');
@@ -964,7 +938,6 @@
       return;
     }
 
-    /* 2. 8-SEMESTER BS ROADMAP & CGPA CALCULATOR */
     if (sf.isRoadmap) {
       const semesters = [
         { sem: 'Semester 1', courses: 'Programming Fundamentals, Calculus I, Applied Physics, Islamic Studies', cr: 16 },
@@ -994,7 +967,6 @@
       return;
     }
 
-    /* 3. EMBEDDED & ROBOTICS VIRTUAL LAB */
     if (sf.isVirtualLab) {
       c.innerHTML = `
         <div class="reader-box">
@@ -1101,7 +1073,6 @@
     document.getElementById('progBar').style.width = Math.round((saved.length / total) * 100) + '%';
   }
 
-  /* ================= AL-KATIB PERSONAL NOTES ================= */
   const notesEl = document.getElementById('katibNotes');
   notesEl.value = localStorage.getItem('ku_katib_notes') || '';
   notesEl.addEventListener('input', () => localStorage.setItem('ku_katib_notes', notesEl.value));
@@ -1114,7 +1085,6 @@
     a.click();
   }
 
-  /* ================= DAILY TASKS & SCHOLAR RANK ================= */
   const DAILY_TASKS = [
     'Read 1 Sahih Hadith with Arabic Lughat Analysis',
     'Complete 1 BS / Robotics / Embedded Module',
@@ -1143,7 +1113,6 @@
     if (bar) bar.style.width = Math.round((saved.length / DAILY_TASKS.length) * 100) + '%';
   }
 
-  /* ================= ADAPTIVE QUIZ & CERTIFICATE ================= */
   const QUIZ = [
     { q: 'Who authored "Kitab al-Manazir" (Book of Optics)?', opts: ['Ibn al-Haytham', 'Al-Khwarizmi', 'Ibn Battuta'], ans: 0 },
     { q: 'First Hadith in Sahih al-Bukhari emphasizes:', opts: ['Fasting', 'Intentions (Niyyah)', 'Zakat'], ans: 1 },
@@ -1192,7 +1161,6 @@
     }
   }
 
-  /* ================= MODALS (HIDAYAH AI, BACKUP, FLASHCARDS, MOOD, AUDIO) ================= */
   const WISDOMS = [
     { ar: 'طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ', en: 'Seeking knowledge is an obligation upon every Muslim.' },
     { ar: 'وَقُل رَّبِّ زِدْنِي عِلْمًا', en: 'And say: My Lord, increase me in knowledge. (20:114)' },
@@ -1330,7 +1298,6 @@
   function stopAudio() { bgAudio.pause(); document.getElementById('audioBar').style.display = 'none'; }
   function copyText(id) { navigator.clipboard.writeText(document.getElementById(id).textContent); alert('Copied!'); }
 
-  /* ================= SMART COMMAND SEARCH ================= */
   function handleSearch(q) {
     q = q.trim().toLowerCase();
     if (!q) return;
